@@ -1,0 +1,4 @@
+name	chrom	segments_0based_half_open	length_bp	center_bp	center_label
+REF-left	chr13	chr13:21197711-22246287	1048576	524288	left_breakpoint
+REF-right	chr13	chr13:22917558-23966134	1048576	524288	right_breakpoint
+ALT-junction	chr13	chr13:21197711-21721999;chr13:23441846-23966134	1048576	524288	artificial_ALT_junction

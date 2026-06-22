@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+.mplconfig/
+
+# Large generated prediction artifacts.
+results/predictions/
+
+# Large generated FASTA sequence inputs can be regenerated from config + hg38.
+results/sequences/chr13_deletion_inputs.fa

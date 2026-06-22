@@ -1,0 +1,5 @@
+sequence	kind	name	source	genomic_start_0based	genomic_end_0based	relative_start	relative_end
+REF-left	gene	FGF9	GENCODE	21671072	21704498	473361	506787
+REF-right	gene	TNFRSF19	GENCODE	23570369	23676104	652811	758546
+ALT-junction	gene	FGF9	GENCODE	21671072	21704498	473361	506787
+ALT-junction	gene	TNFRSF19	GENCODE	23570369	23676104	652811	758546

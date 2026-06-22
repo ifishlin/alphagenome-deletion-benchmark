@@ -1,0 +1,31 @@
+{
+  "chrom": "chr13",
+  "left_breakpoint": 21721999,
+  "right_breakpoint": 23441846,
+  "deletion_length": 1719847,
+  "sequence_length": 1048576,
+  "focus_half_width": 100000,
+  "reference_fasta": "/Volumes/Fish/QC_gender/resources/reference/hg38.fa",
+  "gene_gtf": "/Users/fish/alphagenome_project/hg38/gencode.v48.annotation.gtf.gz",
+  "genes_to_annotate": ["FGF9", "TNFRSF19"],
+  "optional_beds": {
+    "tad_boundaries": null,
+    "candidate_enhancers": null,
+    "facial_morphology_snps": null
+  },
+  "ontology_terms": null,
+  "requested_outputs": [
+    "RNA_SEQ",
+    "CAGE",
+    "PROCAP",
+    "ATAC",
+    "DNASE",
+    "CHIP_HISTONE",
+    "CHIP_TF",
+    "CONTACT_MAPS"
+  ],
+  "track_filters": {
+    "CHIP_HISTONE": ["H3K27ac"],
+    "CHIP_TF": ["CTCF"]
+  }
+}
