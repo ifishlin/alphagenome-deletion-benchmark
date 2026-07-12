@@ -1,0 +1,7 @@
+case_id	case	target	expected_direction	output_type	metric	track_name	ontology_curie	biosample	strand	ref_input	alt_input	ref_mean	alt_mean	delta_mean	log2_ratio_mean	observed_direction	direction_matches_expected
+5	FOXF1_lung_enhancer_deletion	FOXF1	down	RNA_SEQ	gene_body	UBERON:0002048 polyA plus RNA-seq	UBERON:0002048	lung	+	REF-right	ALT-junction	1.4138784720227608	1.4341074376324423	0.02022896560968146	0.020494974066387926	up	False
+5	FOXF1_lung_enhancer_deletion	FOXF1	down	RNA_SEQ	gene_body	UBERON:0002048 total RNA-seq	UBERON:0002048	lung	+	REF-right	ALT-junction	0.7787365882225286	0.7861160577512255	0.007379469528696947	0.013606890634514137	up	False
+5	FOXF1_lung_enhancer_deletion	FOXF1	down	CAGE	tss_501bp	hCAGE UBERON:0002048	UBERON:0002048	lung	+	REF-right	ALT-junction	9.551904004491018	9.600929001372256	0.04902499688123818	0.007385671554899937	up	False
+5	FOXF1_lung_enhancer_deletion	FOXF1	down	ATAC	tss_501bp	UBERON:0002048 ATAC-seq	UBERON:0002048	lung	.	REF-right	ALT-junction	0.2582509160458209	0.25747503810181116	-0.0007758779440097396	-0.00434087816121795	down	True
+5	FOXF1_lung_enhancer_deletion	FOXF1	down	DNASE	tss_501bp	UBERON:0002048 DNase-seq	UBERON:0002048	lung	.	REF-right	ALT-junction	1.6854299214071857	1.6804676779253993	-0.004962243481786421	-0.004253845985728225	down	True
+5	FOXF1_lung_enhancer_deletion	FOXF1	down	CHIP_HISTONE	tss_501bp	UBERON:0002048 Histone ChIP-seq H3K27ac	UBERON:0002048	lung	.	REF-right	ALT-junction	1018.0	1021.2	3.2000000000000455	0.004527881439620284	up	False

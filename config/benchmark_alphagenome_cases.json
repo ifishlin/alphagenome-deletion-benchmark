@@ -1,0 +1,94 @@
+{
+  "sequence_length": 1048576,
+  "reference_fasta": "/Volumes/Fish/QC_gender/resources/reference/hg38.fa",
+  "default_outputs": ["RNA_SEQ", "CAGE", "PROCAP", "ATAC", "DNASE", "CHIP_HISTONE", "CHIP_TF", "CONTACT_MAPS"],
+  "cases": [
+    {
+      "id": "1", "name": "chr13_FGF9_deletion", "variant_type": "deletion",
+      "coordinate_confidence": "exact", "expected_direction": "up", "targets": [{"name": "FGF9", "chrom": "chr13", "start": 21671072, "end": 21704498, "strand": "+"}],
+      "ontology_terms": ["UBERON:0001134"], "ontology_note": "skeletal muscle proxy; AlphaGenome has no ear/otic/craniofacial track", "ref_input": "REF-left", "alt_input": "ALT-junction",
+      "inputs": [
+        {"id": "REF-left", "kind": "REF", "segments": [["chr13", 21197711, 22246287]]},
+        {"id": "REF-right", "kind": "REF", "segments": [["chr13", 22917558, 23966134]]},
+        {"id": "ALT-junction", "kind": "ALT", "segments": [["chr13", 21197711, 21721999], ["chr13", 23441846, 23966134]]}
+      ]
+    },
+    {
+      "id": "2", "name": "EPHA4_PAX3_boundary_deletion", "variant_type": "deletion",
+      "coordinate_confidence": "operational", "expected_direction": "up", "targets": [{"name": "PAX3", "chrom": "chr2", "start": 222199886, "end": 222298998, "strand": "-"}],
+      "ontology_terms": ["UBERON:0001134"], "ref_input": "REF-right", "alt_input": "ALT-junction",
+      "inputs": [
+        {"id": "REF-right", "kind": "REF", "segments": [["chr2", 221625325, 222673901]]},
+        {"id": "ALT-junction", "kind": "ALT", "segments": [["chr2", 219889222, 220413510], ["chr2", 222149613, 222673901]]}
+      ]
+    },
+    {
+      "id": "3", "name": "LMNB1_upstream_deletion", "variant_type": "deletion",
+      "coordinate_confidence": "verified_liftover", "expected_direction": "up", "targets": [{"name": "LMNB1", "chrom": "chr5", "start": 126776622, "end": 126837020, "strand": "+"}],
+      "ontology_terms": ["UBERON:0000955"], "ref_input": "REF-right", "alt_input": "ALT-junction",
+      "inputs": [
+        {"id": "REF-right", "kind": "REF", "segments": [["chr5", 126183073, 127231649]]},
+        {"id": "ALT-junction", "kind": "ALT", "segments": [["chr5", 125525824, 126050112], ["chr5", 126707361, 127231649]]}
+      ]
+    },
+    {
+      "id": "4", "name": "PAX6_downstream_regulatory_deletion", "variant_type": "deletion",
+      "coordinate_confidence": "exact", "expected_direction": "down", "targets": [{"name": "PAX6", "chrom": "chr11", "start": 31784778, "end": 31817961, "strand": "-"}],
+      "ontology_terms": ["UBERON:0000970", "UBERON:0000955"], "ontology_note": "eye is available only for DNase; brain is the expression-track proxy because configured retina ontology is unsupported", "ref_input": "REF-right", "alt_input": "ALT-junction",
+      "inputs": [
+        {"id": "REF-right", "kind": "REF", "segments": [["chr11", 31131709, 32180285]]},
+        {"id": "ALT-junction", "kind": "ALT", "segments": [["chr11", 30614731, 31139019], ["chr11", 31655997, 32180285]]}
+      ]
+    },
+    {
+      "id": "5", "name": "FOXF1_lung_enhancer_deletion", "variant_type": "deletion",
+      "coordinate_confidence": "verified_liftover", "expected_direction": "down", "targets": [{"name": "FOXF1", "chrom": "chr16", "start": 86510526, "end": 86515422, "strand": "+"}],
+      "ontology_terms": ["UBERON:0002048"], "ref_input": "REF-right", "alt_input": "ALT-junction",
+      "inputs": [
+        {"id": "REF-right", "kind": "REF", "segments": [["chr16", 85695614, 86744190]]},
+        {"id": "ALT-junction", "kind": "ALT", "segments": [["chr16", 85680707, 86204995], ["chr16", 86219902, 86744190]]}
+      ]
+    },
+    {
+      "id": "6", "name": "DYNC1I1_enhancer_deletion_DLX5_DLX6", "variant_type": "deletion",
+      "coordinate_confidence": "verified_liftover", "expected_direction": "down", "targets": [
+        {"name": "DLX6", "chrom": "chr7", "start": 97005552, "end": 97011040, "strand": "+"},
+        {"name": "DLX5", "chrom": "chr7", "start": 97020395, "end": 97024950, "strand": "-"}
+      ],
+      "ontology_terms": ["CL:0000062"], "ontology_note": "osteoblast; configured fibroblast CURIE is not supported by AlphaGenome", "ref_input": "REF-target_aligned", "alt_input": "ALT-asymmetric",
+      "inputs": [
+        {"id": "REF-target_aligned", "kind": "REF", "segments": [["chr7", 96055499, 97104075]]},
+        {"id": "ALT-asymmetric", "kind": "ALT", "segments": [["chr7", 96055499, 96075499], ["chr7", 96181435, 97210011]]}
+      ]
+    },
+    {
+      "id": "7", "name": "STIL_TAL1_interstitial_deletion", "variant_type": "deletion",
+      "coordinate_confidence": "sequence_derived_exact", "expected_direction": "up", "targets": [{"name": "TAL1", "chrom": "chr1", "start": 47216289, "end": 47232225, "strand": "-"}],
+      "ontology_terms": ["UBERON:0002370", "UBERON:0000178"], "ref_input": "REF-left", "alt_input": "ALT-junction",
+      "extra_outputs": ["SPLICE_SITES", "SPLICE_SITE_USAGE", "SPLICE_JUNCTIONS"],
+      "inputs": [
+        {"id": "REF-left", "kind": "REF", "segments": [["chr1", 46707612, 47756188]]},
+        {"id": "ALT-junction", "kind": "ALT", "segments": [["chr1", 46707612, 47231900], ["chr1", 47313730, 47838018]]}
+      ]
+    },
+    {
+      "id": "8", "name": "FOXL2_upstream_regulatory_deletion", "variant_type": "deletion",
+      "coordinate_confidence": "verified_liftover", "expected_direction": "down", "targets": [{"name": "FOXL2", "chrom": "chr3", "start": 138944223, "end": 138947137, "strand": "-"}],
+      "ontology_terms": ["UBERON:0000992"], "ref_input": "REF-left", "alt_input": "ALT-junction",
+      "inputs": [
+        {"id": "REF-left", "kind": "REF", "segments": [["chr3", 138706021, 139754597]]},
+        {"id": "ALT-junction", "kind": "ALT", "segments": [["chr3", 138706021, 139230309], ["chr3", 139237667, 139761955]]}
+      ]
+    },
+    {
+      "id": "9", "name": "APOL4_SNV", "variant_type": "snv",
+      "coordinate_confidence": "exact", "expected_direction": "down", "targets": [{"name": "APOL4", "chrom": "chr22", "start": 36189123, "end": 36204840, "strand": "-"}],
+      "ontology_terms": ["UBERON:0001157"], "ref_input": "REF-A", "alt_input": "ALT-C",
+      "extra_outputs": ["SPLICE_SITES", "SPLICE_SITE_USAGE", "SPLICE_JUNCTIONS"],
+      "inputs": [
+        {"id": "REF-A", "kind": "REF", "segments": [["chr22", 35677410, 36725986]]},
+        {"id": "ALT-C", "kind": "ALT", "segments": [["chr22", 35677410, 36725986]], "substitutions": [{"chrom": "chr22", "position": 36201697, "ref": "A", "alt": "C"}]}
+      ]
+    }
+  ]
+}

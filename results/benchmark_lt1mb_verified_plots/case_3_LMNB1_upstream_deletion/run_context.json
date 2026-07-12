@@ -1,0 +1,34 @@
+{
+  "case": "LMNB1_upstream_deletion",
+  "coordinate_confidence": "verified_liftover",
+  "ontology_terms": [
+    "UBERON:0000955"
+  ],
+  "ref": {
+    "id": "REF-right",
+    "kind": "REF",
+    "segments": [
+      [
+        "chr5",
+        126183073,
+        127231649
+      ]
+    ]
+  },
+  "alt": {
+    "id": "ALT-junction",
+    "kind": "ALT",
+    "segments": [
+      [
+        "chr5",
+        125525824,
+        126050112
+      ],
+      [
+        "chr5",
+        126707361,
+        127231649
+      ]
+    ]
+  }
+}

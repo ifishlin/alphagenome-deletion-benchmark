@@ -1,0 +1,14 @@
+field	value
+case	RAG2_LMO2_TA01_deletion
+proxy	Jurkat + thymus + naive CD4 T-cell proxy for T-ALL
+ontology_terms	EFO:0002796,UBERON:0002370,CL:0000895
+coordinate_confidence	10kb_HiC_inferred
+source	https://doi.org/10.1101/2025.03.15.643352
+modality_ATAC	plotted
+modality_DNase	plotted
+modality_H3K27ac	plotted
+modality_CTCF	unavailable
+modality_CAGE	plotted
+modality_PRO-cap	unavailable
+modality_RNA-seq	plotted
+modality_CONTACT_MAPS	plotted

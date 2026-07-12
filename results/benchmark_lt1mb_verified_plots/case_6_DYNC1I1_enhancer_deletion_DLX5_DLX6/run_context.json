@@ -1,0 +1,34 @@
+{
+  "case": "DYNC1I1_enhancer_deletion_DLX5_DLX6",
+  "coordinate_confidence": "verified_liftover",
+  "ontology_terms": [
+    "CL:0000062"
+  ],
+  "ref": {
+    "id": "REF-target_aligned",
+    "kind": "REF",
+    "segments": [
+      [
+        "chr7",
+        96055499,
+        97104075
+      ]
+    ]
+  },
+  "alt": {
+    "id": "ALT-asymmetric",
+    "kind": "ALT",
+    "segments": [
+      [
+        "chr7",
+        96055499,
+        96075499
+      ],
+      [
+        "chr7",
+        96181435,
+        97210011
+      ]
+    ]
+  }
+}

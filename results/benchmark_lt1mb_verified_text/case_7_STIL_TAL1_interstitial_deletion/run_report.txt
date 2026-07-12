@@ -1,0 +1,8 @@
+case_id	7
+case	STIL_TAL1_interstitial_deletion
+coordinate_confidence	sequence_derived_exact
+ontology_terms	UBERON:0002370,UBERON:0000178
+outputs	RNA_SEQ,CAGE,PROCAP,ATAC,DNASE,CHIP_HISTONE,CHIP_TF,CONTACT_MAPS,SPLICE_SITES,SPLICE_SITE_USAGE,SPLICE_JUNCTIONS
+summary_rows	13
+comparison_rows	3
+primary_direction_matches	2/2

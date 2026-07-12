@@ -1,0 +1,5 @@
+case_id	case	input_id	input_kind	target	expected_direction	output_type	metric	track_name	ontology_curie	biosample	strand	assay	resolution	mean	sum	n_values
+1	chr13_FGF9_deletion	REF-left	REF	FGF9	up	RNA_SEQ	gene_body	UBERON:0001134 total RNA-seq	UBERON:0001134	skeletal muscle tissue	+	total RNA-seq	1	0.010882898434940435	363.77176308631897	33426
+1	chr13_FGF9_deletion	REF-left	REF	FGF9	up	CAGE	tss_501bp	hCAGE UBERON:0001134	UBERON:0001134	skeletal muscle tissue	+	hCAGE	1	0.7354431456910397	368.45701599121094	501
+1	chr13_FGF9_deletion	ALT-junction	ALT	FGF9	up	RNA_SEQ	gene_body	UBERON:0001134 total RNA-seq	UBERON:0001134	skeletal muscle tissue	+	total RNA-seq	1	0.028221867403050823	943.3441398143768	33426
+1	chr13_FGF9_deletion	ALT-junction	ALT	FGF9	up	CAGE	tss_501bp	hCAGE UBERON:0001134	UBERON:0001134	skeletal muscle tissue	+	hCAGE	1	1.431511047119628	717.1870346069336	501

@@ -1,0 +1,8 @@
+case_id	8
+case	FOXL2_upstream_regulatory_deletion
+coordinate_confidence	verified_liftover
+ontology_terms	UBERON:0000992
+outputs	RNA_SEQ,CAGE,PROCAP,ATAC,DNASE,CHIP_HISTONE,CHIP_TF,CONTACT_MAPS
+summary_rows	18
+comparison_rows	9
+primary_direction_matches	5/5

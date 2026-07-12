@@ -1,0 +1,19 @@
+case_id	case	input_id	input_kind	target	expected_direction	output_type	metric	track_name	ontology_curie	biosample	strand	assay	resolution	mean	sum	n_values
+8	FOXL2_upstream_regulatory_deletion	REF-left	REF	FOXL2	down	RNA_SEQ	gene_body	UBERON:0000992 polyA plus RNA-seq	UBERON:0000992	ovary	-	polyA plus RNA-seq	1	0.16019895261661107	466.8197479248047	2914
+8	FOXL2_upstream_regulatory_deletion	REF-left	REF	FOXL2	down	RNA_SEQ	gene_body	UBERON:0000992 total RNA-seq	UBERON:0000992	ovary	-	total RNA-seq	1	0.12809653926893874	373.2733154296875	2914
+8	FOXL2_upstream_regulatory_deletion	REF-left	REF	FOXL2	down	RNA_SEQ	gene_body	UBERON:0000992 gtex Ovary polyA plus RNA-seq	UBERON:0000992	ovary	.	polyA plus RNA-seq	1	0.29301744826296544	853.8528442382812	2914
+8	FOXL2_upstream_regulatory_deletion	REF-left	REF	FOXL2	down	RNA_SEQ	gene_body	UBERON:0000992 polyA plus RNA-seq	UBERON:0000992	ovary	.	polyA plus RNA-seq	1	0.43724722983334763	1274.138427734375	2914
+8	FOXL2_upstream_regulatory_deletion	REF-left	REF	FOXL2	down	CAGE	tss_501bp	hCAGE UBERON:0000992	UBERON:0000992	female gonad	-	hCAGE	1	1.2362246941663548	619.3485717773438	501
+8	FOXL2_upstream_regulatory_deletion	REF-left	REF	FOXL2	down	ATAC	tss_501bp	UBERON:0000992 ATAC-seq	UBERON:0000992	ovary	.	ATAC-seq	1	0.32829958066329	164.4780899123083	501
+8	FOXL2_upstream_regulatory_deletion	REF-left	REF	FOXL2	down	DNASE	tss_501bp	UBERON:0000992 DNase-seq	UBERON:0000992	ovary	.	DNase-seq	1	0.5330350042103293	267.050537109375	501
+8	FOXL2_upstream_regulatory_deletion	REF-left	REF	FOXL2	down	CHIP_HISTONE	tss_501bp	UBERON:0000992 Histone ChIP-seq H3K27ac	UBERON:0000992	ovary	.	Histone ChIP-seq	128	332.0	1660.0	5
+8	FOXL2_upstream_regulatory_deletion	REF-left	REF	FOXL2	down	CHIP_TF	tss_501bp	UBERON:0000992 TF ChIP-seq CTCF	UBERON:0000992	ovary	.	TF ChIP-seq	128	125.5	627.5	5
+8	FOXL2_upstream_regulatory_deletion	ALT-junction	ALT	FOXL2	down	RNA_SEQ	gene_body	UBERON:0000992 polyA plus RNA-seq	UBERON:0000992	ovary	-	polyA plus RNA-seq	1	0.1597096947831656	465.39405059814453	2914
+8	FOXL2_upstream_regulatory_deletion	ALT-junction	ALT	FOXL2	down	RNA_SEQ	gene_body	UBERON:0000992 total RNA-seq	UBERON:0000992	ovary	-	total RNA-seq	1	0.12748844981929908	371.5013427734375	2914
+8	FOXL2_upstream_regulatory_deletion	ALT-junction	ALT	FOXL2	down	RNA_SEQ	gene_body	UBERON:0000992 gtex Ovary polyA plus RNA-seq	UBERON:0000992	ovary	.	polyA plus RNA-seq	1	0.2920298893810055	850.97509765625	2914
+8	FOXL2_upstream_regulatory_deletion	ALT-junction	ALT	FOXL2	down	RNA_SEQ	gene_body	UBERON:0000992 polyA plus RNA-seq	UBERON:0000992	ovary	.	polyA plus RNA-seq	1	0.4343152802204873	1265.5947265625	2914
+8	FOXL2_upstream_regulatory_deletion	ALT-junction	ALT	FOXL2	down	CAGE	tss_501bp	hCAGE UBERON:0000992	UBERON:0000992	female gonad	-	hCAGE	1	1.2338326277133234	618.150146484375	501
+8	FOXL2_upstream_regulatory_deletion	ALT-junction	ALT	FOXL2	down	ATAC	tss_501bp	UBERON:0000992 ATAC-seq	UBERON:0000992	ovary	.	ATAC-seq	1	0.3264394726667946	163.54617580606407	501
+8	FOXL2_upstream_regulatory_deletion	ALT-junction	ALT	FOXL2	down	DNASE	tss_501bp	UBERON:0000992 DNase-seq	UBERON:0000992	ovary	.	DNase-seq	1	0.5300444033807385	265.55224609375	501
+8	FOXL2_upstream_regulatory_deletion	ALT-junction	ALT	FOXL2	down	CHIP_HISTONE	tss_501bp	UBERON:0000992 Histone ChIP-seq H3K27ac	UBERON:0000992	ovary	.	Histone ChIP-seq	128	331.2	1656.0	5
+8	FOXL2_upstream_regulatory_deletion	ALT-junction	ALT	FOXL2	down	CHIP_TF	tss_501bp	UBERON:0000992 TF ChIP-seq CTCF	UBERON:0000992	ovary	.	TF ChIP-seq	128	125.4	627.0	5

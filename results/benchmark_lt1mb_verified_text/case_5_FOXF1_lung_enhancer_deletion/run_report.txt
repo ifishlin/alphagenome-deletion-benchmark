@@ -1,0 +1,8 @@
+case_id	5
+case	FOXF1_lung_enhancer_deletion
+coordinate_confidence	verified_liftover
+ontology_terms	UBERON:0002048
+outputs	RNA_SEQ,CAGE,PROCAP,ATAC,DNASE,CHIP_HISTONE,CHIP_TF,CONTACT_MAPS
+summary_rows	12
+comparison_rows	6
+primary_direction_matches	0/3

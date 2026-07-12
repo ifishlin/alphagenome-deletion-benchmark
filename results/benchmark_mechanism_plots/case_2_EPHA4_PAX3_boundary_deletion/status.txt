@@ -1,0 +1,4 @@
+case	EPHA4_PAX3_boundary_deletion
+coordinate_confidence	operational
+ontology_terms	UBERON:0001134
+missing_or_unsupported	ATAC,CTCF,DNase

@@ -1,0 +1,7 @@
+case_id	case	expected_direction	expression_comparisons	expression_direction_matches	rna_seq_comparisons	rna_seq_matches	cage_comparisons	cage_matches	strong_direction_matches_log2_ge_0.25	interpretation
+3	LMNB1_upstream_deletion	up	2	2	1	1	1	1	0	sign_matches_but_effect_below_predeclared_threshold
+4	PAX6_downstream_regulatory_deletion	down	2	0	1	0	1	0	0	no_expression_tracks_match_expected_direction
+5	FOXF1_lung_enhancer_deletion	down	3	0	2	0	1	0	0	no_expression_tracks_match_expected_direction
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	down	4	4	2	2	2	2	2	detected_expected_direction_at_predeclared_effect_threshold
+7	STIL_TAL1_interstitial_deletion	up	2	2	2	2	0	0	2	detected_expected_direction_at_predeclared_effect_threshold
+8	FOXL2_upstream_regulatory_deletion	down	5	5	4	4	1	1	0	sign_matches_but_effect_below_predeclared_threshold

@@ -1,0 +1,13 @@
+case_id	case	coordinate_confidence	input_id	kind	segments	length_bp	n_count	targets_present	status
+3	LMNB1_upstream_deletion	verified_liftover	REF-right	REF	chr5:126183073-127231649	1048576	0	LMNB1:60398/60398bp	OK
+3	LMNB1_upstream_deletion	verified_liftover	ALT-junction	ALT	chr5:125525824-126050112 + chr5:126707361-127231649	1048576	0	LMNB1:60398/60398bp	OK
+4	PAX6_downstream_regulatory_deletion	exact	REF-right	REF	chr11:31131709-32180285	1048576	0	PAX6:33183/33183bp	OK
+4	PAX6_downstream_regulatory_deletion	exact	ALT-junction	ALT	chr11:30614731-31139019 + chr11:31655997-32180285	1048576	0	PAX6:33183/33183bp	OK
+5	FOXF1_lung_enhancer_deletion	verified_liftover	REF-right	REF	chr16:85695614-86744190	1048576	0	FOXF1:4896/4896bp	OK
+5	FOXF1_lung_enhancer_deletion	verified_liftover	ALT-junction	ALT	chr16:85680707-86204995 + chr16:86219902-86744190	1048576	0	FOXF1:4896/4896bp	OK
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	verified_liftover	REF-target_aligned	REF	chr7:96055499-97104075	1048576	0	DLX6:5488/5488bp;DLX5:4555/4555bp	OK
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	verified_liftover	ALT-asymmetric	ALT	chr7:96055499-96075499 + chr7:96181435-97210011	1048576	0	DLX6:5488/5488bp;DLX5:4555/4555bp	OK
+7	STIL_TAL1_interstitial_deletion	sequence_derived_exact	REF-left	REF	chr1:46707612-47756188	1048576	0	TAL1:15936/15936bp	OK
+7	STIL_TAL1_interstitial_deletion	sequence_derived_exact	ALT-junction	ALT	chr1:46707612-47231900 + chr1:47313730-47838018	1048576	0	TAL1:15611/15936bp	OK
+8	FOXL2_upstream_regulatory_deletion	verified_liftover	REF-left	REF	chr3:138706021-139754597	1048576	0	FOXL2:2914/2914bp	OK
+8	FOXL2_upstream_regulatory_deletion	verified_liftover	ALT-junction	ALT	chr3:138706021-139230309 + chr3:139237667-139761955	1048576	0	FOXL2:2914/2914bp	OK

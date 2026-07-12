@@ -1,0 +1,9 @@
+target	modality	eligible_track_count	selected_index	selection_reason	selected_metadata	average_plot	selected_plot
+TAL1	RNA-seq	2	1	ontology=UBERON:0002370,keyword=thymus,strand=-	name=UBERON:0002370 polyA plus RNA-seq | strand=- | Assay title=polyA plus RNA-seq | ontology_curie=UBERON:0002370 | biosample_name=thymus | biosample_type=tissue | biosample_life_stage=embryonic | data_source=encode | endedness=paired | genetically_modified=False | nonzero_mean=0.13122648000717163	True	True
+TAL1	CAGE	2	3	ontology=UBERON:0002370,keyword=thymus,strand=-	name=hCAGE UBERON:0002370 | strand=- | Assay title=hCAGE | ontology_curie=UBERON:0002370 | biosample_name=thymus | biosample_type=tissue | data_source=fantom | nonzero_mean=22.066835403442383	True	True
+TAL1	PRO-cap	0				False	False
+TAL1	ATAC	0				False	False
+TAL1	DNase	1	0	ontology=UBERON:0002370,keyword=thymus	name=UBERON:0002370 DNase-seq | strand=. | Assay title=DNase-seq | ontology_curie=UBERON:0002370 | biosample_name=thymus | biosample_type=tissue | biosample_life_stage=embryonic | data_source=encode | endedness=single | genetically_modified=False | nonzero_mean=0.23071163892745972	True	True
+TAL1	H3K27ac	1	0	ontology=UBERON:0002370,keyword=thymus	name=UBERON:0002370 Histone ChIP-seq H3K27ac | strand=. | Assay title=Histone ChIP-seq | ontology_curie=UBERON:0002370 | biosample_name=thymus | biosample_type=tissue | biosample_life_stage=embryonic | histone_mark=H3K27ac | data_source=encode | endedness=single | genetically_modified=False | nonzero_mean=0.9632824063301086	True	True
+TAL1	CTCF	0				False	False
+TAL1	CONTACT_MAPS	28	0	first eligible track	name=4dn:4DNFI9GMP2J8 | strand=. | Assay title=Micro-C | ontology_curie=EFO:0003042 | biosample_name=H1-hESC | biosample_type=cell_line | data_source=4dnucleome	True	True

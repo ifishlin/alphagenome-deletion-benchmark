@@ -1,0 +1,11 @@
+{
+  "case_id": "EH03",
+  "target_gene": "MYC",
+  "proxy": "neural crest preferred; brain fallback",
+  "ontology_priority": [
+    "CL:0011012",
+    "UBERON:0000955"
+  ],
+  "coordinate_confidence": "10kb_HiC_SV_call",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/34092790/"
+}

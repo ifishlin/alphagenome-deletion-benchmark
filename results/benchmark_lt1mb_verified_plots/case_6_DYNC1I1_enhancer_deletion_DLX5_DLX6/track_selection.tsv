@@ -1,0 +1,17 @@
+target	modality	eligible_track_count	selected_index	selection_reason	selected_metadata	average_plot	selected_plot
+DLX6	RNA-seq	1	0	ontology=CL:0000062,keyword=osteoblast,strand=+	name=CL:0000062 total RNA-seq | strand=+ | Assay title=total RNA-seq | ontology_curie=CL:0000062 | biosample_name=osteoblast | biosample_type=primary_cell | biosample_life_stage=adult | data_source=encode | endedness=paired | genetically_modified=False | nonzero_mean=0.09414368867874146	True	True
+DLX6	CAGE	1	0	ontology=CL:0000062,keyword=osteoblast,strand=+	name=hCAGE CL:0000062 | strand=+ | Assay title=hCAGE | ontology_curie=CL:0000062 | biosample_name=osteoblast | biosample_type=primary_cell | data_source=fantom | nonzero_mean=30.61863136291504	True	True
+DLX6	PRO-cap	0				False	False
+DLX6	ATAC	0				False	False
+DLX6	DNase	0				False	False
+DLX6	H3K27ac	1	1	ontology=CL:0000062,keyword=osteoblast	name=CL:0000062 Histone ChIP-seq H3K27ac | strand=. | Assay title=Histone ChIP-seq | ontology_curie=CL:0000062 | biosample_name=osteoblast | biosample_type=primary_cell | biosample_life_stage=unknown | histone_mark=H3K27ac | data_source=encode | endedness=single | genetically_modified=False | nonzero_mean=0.9727509021759033	True	True
+DLX6	CTCF	1	0	ontology=CL:0000062,keyword=osteoblast	name=CL:0000062 TF ChIP-seq CTCF | strand=. | Assay title=TF ChIP-seq | ontology_curie=CL:0000062 | biosample_name=osteoblast | biosample_type=primary_cell | biosample_life_stage=unknown | transcription_factor=CTCF | data_source=encode | endedness=single | genetically_modified=False | nonzero_mean=1.4646735191345215	True	True
+DLX6	CONTACT_MAPS	28	0	first eligible track	name=4dn:4DNFI9GMP2J8 | strand=. | Assay title=Micro-C | ontology_curie=EFO:0003042 | biosample_name=H1-hESC | biosample_type=cell_line | data_source=4dnucleome	True	True
+DLX5	RNA-seq	1	1	ontology=CL:0000062,keyword=osteoblast,strand=-	name=CL:0000062 total RNA-seq | strand=- | Assay title=total RNA-seq | ontology_curie=CL:0000062 | biosample_name=osteoblast | biosample_type=primary_cell | biosample_life_stage=adult | data_source=encode | endedness=paired | genetically_modified=False | nonzero_mean=0.09414368867874146	True	True
+DLX5	CAGE	1	1	ontology=CL:0000062,keyword=osteoblast,strand=-	name=hCAGE CL:0000062 | strand=- | Assay title=hCAGE | ontology_curie=CL:0000062 | biosample_name=osteoblast | biosample_type=primary_cell | data_source=fantom | nonzero_mean=30.61863136291504	True	True
+DLX5	PRO-cap	0				False	False
+DLX5	ATAC	0				False	False
+DLX5	DNase	0				False	False
+DLX5	H3K27ac	1	1	ontology=CL:0000062,keyword=osteoblast	name=CL:0000062 Histone ChIP-seq H3K27ac | strand=. | Assay title=Histone ChIP-seq | ontology_curie=CL:0000062 | biosample_name=osteoblast | biosample_type=primary_cell | biosample_life_stage=unknown | histone_mark=H3K27ac | data_source=encode | endedness=single | genetically_modified=False | nonzero_mean=0.9727509021759033	True	True
+DLX5	CTCF	1	0	ontology=CL:0000062,keyword=osteoblast	name=CL:0000062 TF ChIP-seq CTCF | strand=. | Assay title=TF ChIP-seq | ontology_curie=CL:0000062 | biosample_name=osteoblast | biosample_type=primary_cell | biosample_life_stage=unknown | transcription_factor=CTCF | data_source=encode | endedness=single | genetically_modified=False | nonzero_mean=1.4646735191345215	True	True
+DLX5	CONTACT_MAPS	28	0	first eligible track	name=4dn:4DNFI9GMP2J8 | strand=. | Assay title=Micro-C | ontology_curie=EFO:0003042 | biosample_name=H1-hESC | biosample_type=cell_line | data_source=4dnucleome	True	True

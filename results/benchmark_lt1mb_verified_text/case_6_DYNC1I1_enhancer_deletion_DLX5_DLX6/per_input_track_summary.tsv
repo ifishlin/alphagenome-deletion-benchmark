@@ -1,0 +1,17 @@
+case_id	case	input_id	input_kind	target	expected_direction	output_type	metric	track_name	ontology_curie	biosample	strand	assay	resolution	mean	sum	n_values
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	REF-target_aligned	REF	DLX6	down	RNA_SEQ	gene_body	CL:0000062 total RNA-seq	CL:0000062	osteoblast	+	total RNA-seq	1	0.000533588447827987	2.9283334016799927	5488
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	REF-target_aligned	REF	DLX5	down	RNA_SEQ	gene_body	CL:0000062 total RNA-seq	CL:0000062	osteoblast	-	total RNA-seq	1	0.0024191189545046225	11.019086837768555	4555
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	REF-target_aligned	REF	DLX6	down	CAGE	tss_501bp	hCAGE CL:0000062	CL:0000062	osteoblast	+	hCAGE	1	0.1066861638052021	53.44976806640625	501
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	REF-target_aligned	REF	DLX5	down	CAGE	tss_501bp	hCAGE CL:0000062	CL:0000062	osteoblast	-	hCAGE	1	0.8024316966652633	402.0182800292969	501
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	REF-target_aligned	REF	DLX6	down	CHIP_HISTONE	tss_501bp	CL:0000062 Histone ChIP-seq H3K27ac	CL:0000062	osteoblast	.	Histone ChIP-seq	128	90.9	454.5	5
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	REF-target_aligned	REF	DLX5	down	CHIP_HISTONE	tss_501bp	CL:0000062 Histone ChIP-seq H3K27ac	CL:0000062	osteoblast	.	Histone ChIP-seq	128	85.8	429.0	5
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	REF-target_aligned	REF	DLX6	down	CHIP_TF	tss_501bp	CL:0000062 TF ChIP-seq CTCF	CL:0000062	osteoblast	.	TF ChIP-seq	128	162.7	813.5	5
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	REF-target_aligned	REF	DLX5	down	CHIP_TF	tss_501bp	CL:0000062 TF ChIP-seq CTCF	CL:0000062	osteoblast	.	TF ChIP-seq	128	99.4	497.0	5
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	ALT-asymmetric	ALT	DLX6	down	RNA_SEQ	gene_body	CL:0000062 total RNA-seq	CL:0000062	osteoblast	+	total RNA-seq	1	0.0005262685890795538	2.8881620168685913	5488
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	ALT-asymmetric	ALT	DLX5	down	RNA_SEQ	gene_body	CL:0000062 total RNA-seq	CL:0000062	osteoblast	-	total RNA-seq	1	0.001924633587231097	8.766705989837646	4555
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	ALT-asymmetric	ALT	DLX6	down	CAGE	tss_501bp	hCAGE CL:0000062	CL:0000062	osteoblast	+	hCAGE	1	0.10128491795705465	50.743743896484375	501
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	ALT-asymmetric	ALT	DLX5	down	CAGE	tss_501bp	hCAGE CL:0000062	CL:0000062	osteoblast	-	hCAGE	1	0.6669602384586296	334.14707946777344	501
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	ALT-asymmetric	ALT	DLX6	down	CHIP_HISTONE	tss_501bp	CL:0000062 Histone ChIP-seq H3K27ac	CL:0000062	osteoblast	.	Histone ChIP-seq	128	92.1	460.5	5
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	ALT-asymmetric	ALT	DLX5	down	CHIP_HISTONE	tss_501bp	CL:0000062 Histone ChIP-seq H3K27ac	CL:0000062	osteoblast	.	Histone ChIP-seq	128	73.25	366.25	5
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	ALT-asymmetric	ALT	DLX6	down	CHIP_TF	tss_501bp	CL:0000062 TF ChIP-seq CTCF	CL:0000062	osteoblast	.	TF ChIP-seq	128	170.6	853.0	5
+6	DYNC1I1_enhancer_deletion_DLX5_DLX6	ALT-asymmetric	ALT	DLX5	down	CHIP_TF	tss_501bp	CL:0000062 TF ChIP-seq CTCF	CL:0000062	osteoblast	.	TF ChIP-seq	128	92.5	462.5	5

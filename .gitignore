@@ -8,3 +8,23 @@ results/predictions/
 
 # Large generated FASTA sequence inputs can be regenerated from config + hg38.
 results/sequences/chr13_deletion_inputs.fa
+
+# Local notebooks and source-collection spreadsheets may contain credentials,
+# working notes, or unpublished/internal discussion. Curated TSV/Markdown files
+# under config/ and results/ are the repository-facing records.
+*.ipynb
+*.ods
+*.xlsx
+
+# Internal planning and superseded working tables.
+benchmark_alphagenome_plan.md
+benchmark_analysis_and_plot_plan.md
+benchmark_alphagenome_exact_inputs.tsv
+benchmark_input_coordinates.tsv
+alphagenome_initial_interpretation_report.md
+
+# Validation/runtime and superseded result trees.
+results/benchmark_lt1mb_verified_validation/
+results/benchmark_mechanism_plots/case_[3-8]_*/
+results/benchmark_text/case_[3-9]_*/
+results/benchmark_text/plots/

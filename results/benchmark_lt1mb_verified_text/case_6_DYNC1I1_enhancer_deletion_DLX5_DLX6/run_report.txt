@@ -1,0 +1,8 @@
+case_id	6
+case	DYNC1I1_enhancer_deletion_DLX5_DLX6
+coordinate_confidence	verified_liftover
+ontology_terms	CL:0000062
+outputs	RNA_SEQ,CAGE,PROCAP,ATAC,DNASE,CHIP_HISTONE,CHIP_TF,CONTACT_MAPS
+summary_rows	16
+comparison_rows	8
+primary_direction_matches	4/4

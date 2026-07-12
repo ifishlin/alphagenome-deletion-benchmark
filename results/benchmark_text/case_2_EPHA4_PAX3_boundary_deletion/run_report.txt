@@ -1,0 +1,8 @@
+case_id	2
+case	EPHA4_PAX3_boundary_deletion
+coordinate_confidence	operational
+ontology_terms	UBERON:0001134
+outputs	RNA_SEQ,CAGE
+summary_rows	4
+comparison_rows	2
+primary_direction_matches	2/2

@@ -1,0 +1,9 @@
+modality	status	track_index	score	selection_reason	track_metadata
+ATAC	unavailable
+DNase	unavailable
+H3K27ac	plotted	0	280	ontology=UBERON:0001134,keyword=skeletal muscle	name=UBERON:0001134 Histone ChIP-seq H3K27ac | strand=. | Assay title=Histone ChIP-seq | ontology_curie=UBERON:0001134 | biosample_name=skeletal muscle tissue | biosample_type=tissue | biosample_life_stage=adult | histone_mark=H3K27ac | data_source=encode | endedness=single | genetically_modified=False | nonzero_mean=1.3797202110290527
+CTCF	unavailable
+CAGE	plotted	1	305	ontology=UBERON:0001134,keyword=skeletal muscle,target_strand=-	name=hCAGE UBERON:0001134 | strand=- | Assay title=hCAGE | ontology_curie=UBERON:0001134 | biosample_name=skeletal muscle tissue | biosample_type=tissue | data_source=fantom | nonzero_mean=50.37820816040039
+PRO-cap	unavailable
+RNA-seq	plotted	1	305	ontology=UBERON:0001134,keyword=skeletal muscle,target_strand=-	name=UBERON:0001134 total RNA-seq | strand=- | Assay title=total RNA-seq | ontology_curie=UBERON:0001134 | biosample_name=skeletal muscle tissue | biosample_type=tissue | biosample_life_stage=embryonic | data_source=encode | endedness=paired | genetically_modified=False | nonzero_mean=0.10401706397533417
+CONTACT_MAPS	plotted	0	0	first available matching modality	name=4dn:4DNFI9GMP2J8 | strand=. | Assay title=Micro-C | ontology_curie=EFO:0003042 | biosample_name=H1-hESC | biosample_type=cell_line | data_source=4dnucleome

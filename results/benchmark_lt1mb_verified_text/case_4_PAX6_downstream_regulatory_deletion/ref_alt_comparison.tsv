@@ -1,0 +1,6 @@
+case_id	case	target	expected_direction	output_type	metric	track_name	ontology_curie	biosample	strand	ref_input	alt_input	ref_mean	alt_mean	delta_mean	log2_ratio_mean	observed_direction	direction_matches_expected
+4	PAX6_downstream_regulatory_deletion	PAX6	down	RNA_SEQ	gene_body	UBERON:0000955 polyA plus RNA-seq	UBERON:0000955	brain	-	REF-right	ALT-junction	0.3188863312885903	0.32799435532682575	0.009108024038235463	0.04062860174592962	up	False
+4	PAX6_downstream_regulatory_deletion	PAX6	down	CAGE	tss_501bp	hCAGE UBERON:0000955	UBERON:0000955	brain	-	REF-right	ALT-junction	0.8698530063895646	0.9241897674377807	0.05433676104821605	0.08741739341652892	up	False
+4	PAX6_downstream_regulatory_deletion	PAX6	down	DNASE	tss_501bp	UBERON:0000955 DNase-seq	UBERON:0000955	brain	.	REF-right	ALT-junction	0.5146914423106911	0.5542552590132236	0.039563816702532506	0.10684255869322434	up	False
+4	PAX6_downstream_regulatory_deletion	PAX6	down	DNASE	tss_501bp	UBERON:0000970 DNase-seq	UBERON:0000970	eye	.	REF-right	ALT-junction	0.47451045175274453	0.49192630364271456	0.017415851889970024	0.05200222643311736	up	False
+4	PAX6_downstream_regulatory_deletion	PAX6	down	CHIP_TF	tss_501bp	UBERON:0000955 TF ChIP-seq CTCF	UBERON:0000955	brain	.	REF-right	ALT-junction	124.2	127.0	2.799999999999997	0.03216332318294806	up	False

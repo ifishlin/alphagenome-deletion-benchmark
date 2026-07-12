@@ -1,0 +1,34 @@
+{
+  "case": "FOXL2_upstream_regulatory_deletion",
+  "coordinate_confidence": "verified_liftover",
+  "ontology_terms": [
+    "UBERON:0000992"
+  ],
+  "ref": {
+    "id": "REF-left",
+    "kind": "REF",
+    "segments": [
+      [
+        "chr3",
+        138706021,
+        139754597
+      ]
+    ]
+  },
+  "alt": {
+    "id": "ALT-junction",
+    "kind": "ALT",
+    "segments": [
+      [
+        "chr3",
+        138706021,
+        139230309
+      ],
+      [
+        "chr3",
+        139237667,
+        139761955
+      ]
+    ]
+  }
+}

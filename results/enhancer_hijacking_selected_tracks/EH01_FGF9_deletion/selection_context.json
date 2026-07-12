@@ -1,0 +1,10 @@
+{
+  "case_id": "EH01",
+  "target_gene": "FGF9",
+  "proxy": "skeletal muscle proxy",
+  "ontology_priority": [
+    "UBERON:0001134"
+  ],
+  "coordinate_confidence": "exact",
+  "source": ""
+}

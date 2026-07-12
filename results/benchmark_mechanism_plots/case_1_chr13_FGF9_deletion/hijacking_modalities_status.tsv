@@ -1,0 +1,9 @@
+modality	status
+ATAC	unavailable
+DNase	unavailable
+H3K27ac	plotted
+CTCF	unavailable
+CAGE	plotted
+PRO-cap	unavailable
+RNA-seq	plotted
+CONTACT_MAPS	plotted

@@ -1,0 +1,4 @@
+case	chr13_FGF9_deletion
+coordinate_confidence	exact
+ontology_terms	UBERON:0001134
+missing_or_unsupported	ATAC,CTCF,DNase

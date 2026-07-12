@@ -1,0 +1,11 @@
+case_id	case	input_id	input_kind	target	expected_direction	output_type	metric	track_name	ontology_curie	biosample	strand	assay	resolution	mean	sum	n_values
+4	PAX6_downstream_regulatory_deletion	REF-right	REF	PAX6	down	RNA_SEQ	gene_body	UBERON:0000955 polyA plus RNA-seq	UBERON:0000955	brain	-	polyA plus RNA-seq	1	0.3188863312885903	10581.605131149292	33183
+4	PAX6_downstream_regulatory_deletion	REF-right	REF	PAX6	down	CAGE	tss_501bp	hCAGE UBERON:0000955	UBERON:0000955	brain	-	hCAGE	1	0.8698530063895646	435.7963562011719	501
+4	PAX6_downstream_regulatory_deletion	REF-right	REF	PAX6	down	DNASE	tss_501bp	UBERON:0000955 DNase-seq	UBERON:0000955	brain	.	DNase-seq	1	0.5146914423106911	257.86041259765625	501
+4	PAX6_downstream_regulatory_deletion	REF-right	REF	PAX6	down	DNASE	tss_501bp	UBERON:0000970 DNase-seq	UBERON:0000970	eye	.	DNase-seq	1	0.47451045175274453	237.729736328125	501
+4	PAX6_downstream_regulatory_deletion	REF-right	REF	PAX6	down	CHIP_TF	tss_501bp	UBERON:0000955 TF ChIP-seq CTCF	UBERON:0000955	brain	.	TF ChIP-seq	128	124.2	621.0	5
+4	PAX6_downstream_regulatory_deletion	ALT-junction	ALT	PAX6	down	RNA_SEQ	gene_body	UBERON:0000955 polyA plus RNA-seq	UBERON:0000955	brain	-	polyA plus RNA-seq	1	0.32799435532682575	10883.836692810059	33183
+4	PAX6_downstream_regulatory_deletion	ALT-junction	ALT	PAX6	down	CAGE	tss_501bp	hCAGE UBERON:0000955	UBERON:0000955	brain	-	hCAGE	1	0.9241897674377807	463.0190734863281	501
+4	PAX6_downstream_regulatory_deletion	ALT-junction	ALT	PAX6	down	DNASE	tss_501bp	UBERON:0000955 DNase-seq	UBERON:0000955	brain	.	DNase-seq	1	0.5542552590132236	277.681884765625	501
+4	PAX6_downstream_regulatory_deletion	ALT-junction	ALT	PAX6	down	DNASE	tss_501bp	UBERON:0000970 DNase-seq	UBERON:0000970	eye	.	DNase-seq	1	0.49192630364271456	246.455078125	501
+4	PAX6_downstream_regulatory_deletion	ALT-junction	ALT	PAX6	down	CHIP_TF	tss_501bp	UBERON:0000955 TF ChIP-seq CTCF	UBERON:0000955	brain	.	TF ChIP-seq	128	127.0	635.0	5

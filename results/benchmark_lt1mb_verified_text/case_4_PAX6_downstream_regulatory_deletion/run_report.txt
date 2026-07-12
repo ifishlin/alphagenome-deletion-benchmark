@@ -1,0 +1,8 @@
+case_id	4
+case	PAX6_downstream_regulatory_deletion
+coordinate_confidence	exact
+ontology_terms	UBERON:0000970,UBERON:0000955
+outputs	RNA_SEQ,CAGE,PROCAP,ATAC,DNASE,CHIP_HISTONE,CHIP_TF,CONTACT_MAPS
+summary_rows	10
+comparison_rows	5
+primary_direction_matches	0/2

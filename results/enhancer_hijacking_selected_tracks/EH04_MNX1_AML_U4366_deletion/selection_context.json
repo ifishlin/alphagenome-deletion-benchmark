@@ -1,0 +1,11 @@
+{
+  "case_id": "EH04",
+  "target_gene": "MNX1",
+  "proxy": "common myeloid progenitor preferred; blood fallback",
+  "ontology_priority": [
+    "CL:0001059",
+    "UBERON:0000178"
+  ],
+  "coordinate_confidence": "exact_liftover_from_hg19",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/40162972/"
+}

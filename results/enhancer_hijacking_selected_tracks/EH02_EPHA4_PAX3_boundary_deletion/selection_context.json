@@ -1,0 +1,10 @@
+{
+  "case_id": "EH02",
+  "target_gene": "PAX3",
+  "proxy": "skeletal muscle proxy for embryonic limb",
+  "ontology_priority": [
+    "UBERON:0001134"
+  ],
+  "coordinate_confidence": "exact_liftover",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/25959774/"
+}

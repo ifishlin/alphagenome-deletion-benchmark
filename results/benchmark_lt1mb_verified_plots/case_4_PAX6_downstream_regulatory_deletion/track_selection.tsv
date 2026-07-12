@@ -1,0 +1,9 @@
+target	modality	eligible_track_count	selected_index	selection_reason	selected_metadata	average_plot	selected_plot
+PAX6	RNA-seq	1	1	ontology=UBERON:0000955,keyword=brain,strand=-	name=UBERON:0000955 polyA plus RNA-seq | strand=- | Assay title=polyA plus RNA-seq | ontology_curie=UBERON:0000955 | biosample_name=brain | biosample_type=tissue | biosample_life_stage=adult | data_source=encode | endedness=paired | genetically_modified=False | nonzero_mean=0.6184623837471008	True	True
+PAX6	CAGE	1	1	ontology=UBERON:0000955,keyword=brain,strand=-	name=hCAGE UBERON:0000955 | strand=- | Assay title=hCAGE | ontology_curie=UBERON:0000955 | biosample_name=brain | biosample_type=tissue | data_source=fantom | nonzero_mean=28.4322452545166	True	True
+PAX6	PRO-cap	0				False	False
+PAX6	ATAC	0				False	False
+PAX6	DNase	2	1	ontology=UBERON:0000970,keyword=eye	name=UBERON:0000970 DNase-seq | strand=. | Assay title=DNase-seq | ontology_curie=UBERON:0000970 | biosample_name=eye | biosample_type=tissue | biosample_life_stage=embryonic | data_source=encode | endedness=paired | genetically_modified=False | nonzero_mean=0.26817503571510315	True	True
+PAX6	H3K27ac	0				False	False
+PAX6	CTCF	1	0	ontology=UBERON:0000955,keyword=brain	name=UBERON:0000955 TF ChIP-seq CTCF | strand=. | Assay title=TF ChIP-seq | ontology_curie=UBERON:0000955 | biosample_name=brain | biosample_type=organoid | biosample_life_stage=embryonic | transcription_factor=CTCF | data_source=encode | endedness=single | genetically_modified=False | nonzero_mean=0.8069330453872681	True	True
+PAX6	CONTACT_MAPS	28	0	first eligible track	name=4dn:4DNFI9GMP2J8 | strand=. | Assay title=Micro-C | ontology_curie=EFO:0003042 | biosample_name=H1-hESC | biosample_type=cell_line | data_source=4dnucleome	True	True

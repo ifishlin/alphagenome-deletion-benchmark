@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "2",
+    "case": "EPHA4_PAX3_boundary_deletion",
+    "input_id": "REF-right",
+    "input_kind": "REF",
+    "target": "PAX3",
+    "expected_direction": "up",
+    "output_type": "RNA_SEQ",
+    "metric": "gene_body",
+    "track_name": "UBERON:0001134 total RNA-seq",
+    "ontology_curie": "UBERON:0001134",
+    "biosample": "skeletal muscle tissue",
+    "strand": "-",
+    "assay": "total RNA-seq",
+    "resolution": 1,
+    "mean": 0.014548584574677002,
+    "sum": 1441.939314365387,
+    "n_values": 99112
+  },
+  {
+    "case_id": "2",
+    "case": "EPHA4_PAX3_boundary_deletion",
+    "input_id": "REF-right",
+    "input_kind": "REF",
+    "target": "PAX3",
+    "expected_direction": "up",
+    "output_type": "CAGE",
+    "metric": "tss_501bp",
+    "track_name": "hCAGE UBERON:0001134",
+    "ontology_curie": "UBERON:0001134",
+    "biosample": "skeletal muscle tissue",
+    "strand": "-",
+    "assay": "hCAGE",
+    "resolution": 1,
+    "mean": 3.4896737134861135,
+    "sum": 1748.326530456543,
+    "n_values": 501
+  }
+]

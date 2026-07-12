@@ -1,0 +1,8 @@
+case_id	1
+case	chr13_FGF9_deletion
+coordinate_confidence	exact
+ontology_terms	UBERON:0001134
+outputs	RNA_SEQ,CAGE
+summary_rows	4
+comparison_rows	2
+primary_direction_matches	2/2

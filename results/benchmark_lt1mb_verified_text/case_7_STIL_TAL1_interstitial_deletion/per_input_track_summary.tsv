@@ -1,0 +1,14 @@
+case_id	case	input_id	input_kind	target	expected_direction	output_type	metric	track_name	ontology_curie	biosample	strand	assay	resolution	mean	sum	n_values
+7	STIL_TAL1_interstitial_deletion	REF-left	REF	TAL1	up	RNA_SEQ	gene_body	UBERON:0002370 polyA plus RNA-seq	UBERON:0002370	thymus	-	polyA plus RNA-seq	1	0.02221073653085165	353.95029735565186	15936
+7	STIL_TAL1_interstitial_deletion	REF-left	REF	TAL1	up	RNA_SEQ	gene_body	UBERON:0002370 polyA plus RNA-seq	UBERON:0002370	thymus	.	polyA plus RNA-seq	1	0.05067419311607698	807.5439414978027	15936
+7	STIL_TAL1_interstitial_deletion	REF-left	REF	TAL1	up	CAGE	tss_501bp	hCAGE UBERON:0000178	UBERON:0000178	blood	-	hCAGE	1	2.57011300884559	1287.6266174316406	501
+7	STIL_TAL1_interstitial_deletion	REF-left	REF	TAL1	up	CAGE	tss_501bp	hCAGE UBERON:0002370	UBERON:0002370	thymus	-	hCAGE	1	0.15189079086699647	76.09728622436523	501
+7	STIL_TAL1_interstitial_deletion	REF-left	REF	TAL1	up	DNASE	tss_501bp	UBERON:0002370 DNase-seq	UBERON:0002370	thymus	.	DNase-seq	1	0.09118043210454092	45.681396484375	501
+7	STIL_TAL1_interstitial_deletion	REF-left	REF	TAL1	up	CHIP_HISTONE	tss_501bp	UBERON:0002370 Histone ChIP-seq H3K27ac	UBERON:0002370	thymus	.	Histone ChIP-seq	128	212.0	1060.0	5
+7	STIL_TAL1_interstitial_deletion	REF-left	REF	TAL1	up	SPLICE_SITES	tss_501bp	donor			-		1	0.0033779280323408796	1.6923419442027807	501
+7	STIL_TAL1_interstitial_deletion	REF-left	REF	TAL1	up	SPLICE_SITES	tss_501bp	acceptor			-		1	7.187221533880976e-05	0.03600797988474369	501
+7	STIL_TAL1_interstitial_deletion	REF-left	REF	TAL1	up	SPLICE_SITE_USAGE	tss_501bp	usage_UBERON:0002370 polyA plus RNA-seq	UBERON:0002370	thymus	-	polyA plus RNA-seq	1	0.0006203891452914941	0.3108149617910385	501
+7	STIL_TAL1_interstitial_deletion	REF-left	REF	TAL1	up	SPLICE_JUNCTIONS	target_overlapping_splice_junctions	junction_UBERON:0002370 polyA plus RNA-seq	UBERON:0002370	thymus			1	0.0001130820110194455	1.0652325438031767	9420
+7	STIL_TAL1_interstitial_deletion	ALT-junction	ALT	TAL1	up	RNA_SEQ	gene_body	UBERON:0002370 polyA plus RNA-seq	UBERON:0002370	thymus	-	polyA plus RNA-seq	1	0.13664401745125743	2133.1497564315796	15611
+7	STIL_TAL1_interstitial_deletion	ALT-junction	ALT	TAL1	up	RNA_SEQ	gene_body	UBERON:0002370 polyA plus RNA-seq	UBERON:0002370	thymus	.	polyA plus RNA-seq	1	0.27936345516363914	4361.14289855957	15611
+7	STIL_TAL1_interstitial_deletion	ALT-junction	ALT	TAL1	up	SPLICE_JUNCTIONS	target_overlapping_splice_junctions	junction_UBERON:0002370 polyA plus RNA-seq	UBERON:0002370	thymus			1	0.00031724244276234	2.305400831553925	7267

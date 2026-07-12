@@ -1,0 +1,35 @@
+{
+  "case": "STIL_TAL1_interstitial_deletion",
+  "coordinate_confidence": "sequence_derived_exact",
+  "ontology_terms": [
+    "UBERON:0002370",
+    "UBERON:0000178"
+  ],
+  "ref": {
+    "id": "REF-left",
+    "kind": "REF",
+    "segments": [
+      [
+        "chr1",
+        46707612,
+        47756188
+      ]
+    ]
+  },
+  "alt": {
+    "id": "ALT-junction",
+    "kind": "ALT",
+    "segments": [
+      [
+        "chr1",
+        46707612,
+        47231900
+      ],
+      [
+        "chr1",
+        47313730,
+        47838018
+      ]
+    ]
+  }
+}

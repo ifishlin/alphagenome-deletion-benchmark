@@ -1,0 +1,12 @@
+{
+  "case_id": "EH05",
+  "target_gene": "LMO2",
+  "proxy": "Jurkat preferred; thymus/T-cell fallback",
+  "ontology_priority": [
+    "EFO:0002796",
+    "UBERON:0002370",
+    "CL:0000895"
+  ],
+  "coordinate_confidence": "10kb_HiC_inferred",
+  "source": "https://doi.org/10.1101/2025.03.15.643352"
+}

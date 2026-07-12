@@ -1,0 +1,9 @@
+modality	status	track_index	score	selection_reason	track_metadata
+ATAC	unavailable
+DNase	plotted	0	280	ontology=CL:0001059,keyword=common myeloid progenitor	name=CL:0001059 DNase-seq | strand=. | Assay title=DNase-seq | ontology_curie=CL:0001059 | biosample_name=common myeloid progenitor, CD34-positive | biosample_type=primary_cell | biosample_life_stage=adult | data_source=encode | endedness=paired | genetically_modified=False | nonzero_mean=0.8163495063781738
+H3K27ac	plotted	0	280	ontology=CL:0001059,keyword=common myeloid progenitor	name=CL:0001059 Histone ChIP-seq H3K27ac | strand=. | Assay title=Histone ChIP-seq | ontology_curie=CL:0001059 | biosample_name=common myeloid progenitor, CD34-positive | biosample_type=primary_cell | biosample_life_stage=adult | histone_mark=H3K27ac | data_source=encode | endedness=single | genetically_modified=False | nonzero_mean=1.7290501594543457
+CTCF	unavailable
+CAGE	plotted	1	255	ontology=UBERON:0000178,keyword=blood,target_strand=-	name=hCAGE UBERON:0000178 | strand=- | Assay title=hCAGE | ontology_curie=UBERON:0000178 | biosample_name=blood | biosample_type=primary_cell | data_source=fantom | nonzero_mean=13.531624794006348
+PRO-cap	unavailable
+RNA-seq	plotted	0	280	ontology=CL:0001059,keyword=common myeloid progenitor	name=CL:0001059 polyA plus RNA-seq | strand=. | Assay title=polyA plus RNA-seq | ontology_curie=CL:0001059 | biosample_name=common myeloid progenitor, CD34-positive | biosample_type=primary_cell | biosample_life_stage=adult | data_source=encode | endedness=paired | genetically_modified=False | nonzero_mean=0.17284150421619415
+CONTACT_MAPS	plotted	0	0	first available matching modality	name=4dn:4DNFI9GMP2J8 | strand=. | Assay title=Micro-C | ontology_curie=EFO:0003042 | biosample_name=H1-hESC | biosample_type=cell_line | data_source=4dnucleome

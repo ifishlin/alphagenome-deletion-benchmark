@@ -1,0 +1,9 @@
+case_id	case	input_id	input_kind	target	expected_direction	output_type	metric	track_name	ontology_curie	biosample	strand	assay	resolution	mean	sum	n_values
+3	LMNB1_upstream_deletion	REF-right	REF	LMNB1	up	RNA_SEQ	gene_body	UBERON:0000955 polyA plus RNA-seq	UBERON:0000955	brain	+	polyA plus RNA-seq	1	0.2957428796149153	17862.278442981653	60398
+3	LMNB1_upstream_deletion	REF-right	REF	LMNB1	up	CAGE	tss_501bp	hCAGE UBERON:0000955	UBERON:0000955	brain	+	hCAGE	1	0.02961550501292337	14.83736801147461	501
+3	LMNB1_upstream_deletion	REF-right	REF	LMNB1	up	DNASE	tss_501bp	UBERON:0000955 DNase-seq	UBERON:0000955	brain	.	DNase-seq	1	1.1010447366984781	551.6234130859375	501
+3	LMNB1_upstream_deletion	REF-right	REF	LMNB1	up	CHIP_TF	tss_501bp	UBERON:0000955 TF ChIP-seq CTCF	UBERON:0000955	brain	.	TF ChIP-seq	128	223.0	1115.0	5
+3	LMNB1_upstream_deletion	ALT-junction	ALT	LMNB1	up	RNA_SEQ	gene_body	UBERON:0000955 polyA plus RNA-seq	UBERON:0000955	brain	+	polyA plus RNA-seq	1	0.3054161142321814	18446.52246739529	60398
+3	LMNB1_upstream_deletion	ALT-junction	ALT	LMNB1	up	CAGE	tss_501bp	hCAGE UBERON:0000955	UBERON:0000955	brain	+	hCAGE	1	0.03494137822986839	17.505630493164062	501
+3	LMNB1_upstream_deletion	ALT-junction	ALT	LMNB1	up	DNASE	tss_501bp	UBERON:0000955 DNase-seq	UBERON:0000955	brain	.	DNase-seq	1	1.1633953772143213	582.861083984375	501
+3	LMNB1_upstream_deletion	ALT-junction	ALT	LMNB1	up	CHIP_TF	tss_501bp	UBERON:0000955 TF ChIP-seq CTCF	UBERON:0000955	brain	.	TF ChIP-seq	128	226.6	1133.0	5

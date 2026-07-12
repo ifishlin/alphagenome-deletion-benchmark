@@ -1,0 +1,14 @@
+field	value
+case	SK_N_MC_MYC_deletion
+proxy	neural crest cell + brain proxy for SK-N-MC
+ontology_terms	CL:0011012,UBERON:0000955
+coordinate_confidence	10kb_HiC_SV_call
+source	https://pubmed.ncbi.nlm.nih.gov/34092790/
+modality_ATAC	unavailable
+modality_DNase	plotted
+modality_H3K27ac	unavailable
+modality_CTCF	plotted
+modality_CAGE	plotted
+modality_PRO-cap	unavailable
+modality_RNA-seq	plotted
+modality_CONTACT_MAPS	plotted

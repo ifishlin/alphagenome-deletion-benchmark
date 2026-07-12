@@ -1,0 +1,34 @@
+{
+  "case": "FOXF1_lung_enhancer_deletion",
+  "coordinate_confidence": "verified_liftover",
+  "ontology_terms": [
+    "UBERON:0002048"
+  ],
+  "ref": {
+    "id": "REF-right",
+    "kind": "REF",
+    "segments": [
+      [
+        "chr16",
+        85695614,
+        86744190
+      ]
+    ]
+  },
+  "alt": {
+    "id": "ALT-junction",
+    "kind": "ALT",
+    "segments": [
+      [
+        "chr16",
+        85680707,
+        86204995
+      ],
+      [
+        "chr16",
+        86219902,
+        86744190
+      ]
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+case_id	case	target	expected_direction	output_type	metric	track_name	ontology_curie	biosample	strand	ref_input	alt_input	ref_mean	alt_mean	delta_mean	log2_ratio_mean	observed_direction	direction_matches_expected
+2	EPHA4_PAX3_boundary_deletion	PAX3	up	RNA_SEQ	gene_body	UBERON:0001134 total RNA-seq	UBERON:0001134	skeletal muscle tissue	-	REF-right	ALT-junction	0.014548584574677002	0.01552211798577767	0.0009735334111006678	0.09344040616161792	up	True
+2	EPHA4_PAX3_boundary_deletion	PAX3	up	CAGE	tss_501bp	hCAGE UBERON:0001134	UBERON:0001134	skeletal muscle tissue	-	REF-right	ALT-junction	3.4896737134861135	3.665379705067404	0.17570599158129063	0.0708704884432267	up	True

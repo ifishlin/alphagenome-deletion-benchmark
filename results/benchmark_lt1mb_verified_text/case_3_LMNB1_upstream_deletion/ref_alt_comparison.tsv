@@ -1,0 +1,5 @@
+case_id	case	target	expected_direction	output_type	metric	track_name	ontology_curie	biosample	strand	ref_input	alt_input	ref_mean	alt_mean	delta_mean	log2_ratio_mean	observed_direction	direction_matches_expected
+3	LMNB1_upstream_deletion	LMNB1	up	RNA_SEQ	gene_body	UBERON:0000955 polyA plus RNA-seq	UBERON:0000955	brain	+	REF-right	ALT-junction	0.2957428796149153	0.3054161142321814	0.009673234617266102	0.04643259421808021	up	True
+3	LMNB1_upstream_deletion	LMNB1	up	CAGE	tss_501bp	hCAGE UBERON:0000955	UBERON:0000955	brain	+	REF-right	ALT-junction	0.02961550501292337	0.03494137822986839	0.005325873216945019	0.2385764025609158	up	True
+3	LMNB1_upstream_deletion	LMNB1	up	DNASE	tss_501bp	UBERON:0000955 DNase-seq	UBERON:0000955	brain	.	REF-right	ALT-junction	1.1010447366984781	1.1633953772143213	0.06235064051584316	0.07946831804360596	up	True
+3	LMNB1_upstream_deletion	LMNB1	up	CHIP_TF	tss_501bp	UBERON:0000955 TF ChIP-seq CTCF	UBERON:0000955	brain	.	REF-right	ALT-junction	223.0	226.6	3.5999999999999943	0.023104150910067577	up	True

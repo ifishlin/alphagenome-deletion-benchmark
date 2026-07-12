@@ -1,0 +1,4 @@
+case_id	case	target	expected_direction	output_type	metric	track_name	ontology_curie	biosample	strand	ref_input	alt_input	ref_mean	alt_mean	delta_mean	log2_ratio_mean	observed_direction	direction_matches_expected
+7	STIL_TAL1_interstitial_deletion	TAL1	up	RNA_SEQ	gene_body	UBERON:0002370 polyA plus RNA-seq	UBERON:0002370	thymus	-	REF-left	ALT-junction	0.02221073653085165	0.13664401745125743	0.11443328092040578	2.6210387617538	up	True
+7	STIL_TAL1_interstitial_deletion	TAL1	up	RNA_SEQ	gene_body	UBERON:0002370 polyA plus RNA-seq	UBERON:0002370	thymus	.	REF-left	ALT-junction	0.05067419311607698	0.27936345516363914	0.22868926204756215	2.462796884912987	up	True
+7	STIL_TAL1_interstitial_deletion	TAL1	up	SPLICE_JUNCTIONS	target_overlapping_splice_junctions	junction_UBERON:0002370 polyA plus RNA-seq	UBERON:0002370	thymus		REF-left	ALT-junction	0.0001130820110194455	0.00031724244276234	0.0002041604317428945	1.4800549364357312	up	True

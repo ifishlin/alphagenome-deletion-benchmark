@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "1",
+    "case": "chr13_FGF9_deletion",
+    "input_id": "ALT-junction",
+    "input_kind": "ALT",
+    "target": "FGF9",
+    "expected_direction": "up",
+    "output_type": "RNA_SEQ",
+    "metric": "gene_body",
+    "track_name": "UBERON:0001134 total RNA-seq",
+    "ontology_curie": "UBERON:0001134",
+    "biosample": "skeletal muscle tissue",
+    "strand": "+",
+    "assay": "total RNA-seq",
+    "resolution": 1,
+    "mean": 0.028221867403050823,
+    "sum": 943.3441398143768,
+    "n_values": 33426
+  },
+  {
+    "case_id": "1",
+    "case": "chr13_FGF9_deletion",
+    "input_id": "ALT-junction",
+    "input_kind": "ALT",
+    "target": "FGF9",
+    "expected_direction": "up",
+    "output_type": "CAGE",
+    "metric": "tss_501bp",
+    "track_name": "hCAGE UBERON:0001134",
+    "ontology_curie": "UBERON:0001134",
+    "biosample": "skeletal muscle tissue",
+    "strand": "+",
+    "assay": "hCAGE",
+    "resolution": 1,
+    "mean": 1.431511047119628,
+    "sum": 717.1870346069336,
+    "n_values": 501
+  }
+]

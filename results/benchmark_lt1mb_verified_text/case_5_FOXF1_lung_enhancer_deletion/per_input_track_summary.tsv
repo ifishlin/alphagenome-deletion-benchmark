@@ -1,0 +1,13 @@
+case_id	case	input_id	input_kind	target	expected_direction	output_type	metric	track_name	ontology_curie	biosample	strand	assay	resolution	mean	sum	n_values
+5	FOXF1_lung_enhancer_deletion	REF-right	REF	FOXF1	down	RNA_SEQ	gene_body	UBERON:0002048 polyA plus RNA-seq	UBERON:0002048	lung	+	polyA plus RNA-seq	1	1.4138784720227608	6922.3489990234375	4896
+5	FOXF1_lung_enhancer_deletion	REF-right	REF	FOXF1	down	RNA_SEQ	gene_body	UBERON:0002048 total RNA-seq	UBERON:0002048	lung	+	total RNA-seq	1	0.7787365882225286	3812.6943359375	4896
+5	FOXF1_lung_enhancer_deletion	REF-right	REF	FOXF1	down	CAGE	tss_501bp	hCAGE UBERON:0002048	UBERON:0002048	lung	+	hCAGE	1	9.551904004491018	4785.50390625	501
+5	FOXF1_lung_enhancer_deletion	REF-right	REF	FOXF1	down	ATAC	tss_501bp	UBERON:0002048 ATAC-seq	UBERON:0002048	lung	.	ATAC-seq	1	0.2582509160458209	129.38370893895626	501
+5	FOXF1_lung_enhancer_deletion	REF-right	REF	FOXF1	down	DNASE	tss_501bp	UBERON:0002048 DNase-seq	UBERON:0002048	lung	.	DNase-seq	1	1.6854299214071857	844.400390625	501
+5	FOXF1_lung_enhancer_deletion	REF-right	REF	FOXF1	down	CHIP_HISTONE	tss_501bp	UBERON:0002048 Histone ChIP-seq H3K27ac	UBERON:0002048	lung	.	Histone ChIP-seq	128	1018.0	5090.0	5
+5	FOXF1_lung_enhancer_deletion	ALT-junction	ALT	FOXF1	down	RNA_SEQ	gene_body	UBERON:0002048 polyA plus RNA-seq	UBERON:0002048	lung	+	polyA plus RNA-seq	1	1.4341074376324423	7021.3900146484375	4896
+5	FOXF1_lung_enhancer_deletion	ALT-junction	ALT	FOXF1	down	RNA_SEQ	gene_body	UBERON:0002048 total RNA-seq	UBERON:0002048	lung	+	total RNA-seq	1	0.7861160577512255	3848.82421875	4896
+5	FOXF1_lung_enhancer_deletion	ALT-junction	ALT	FOXF1	down	CAGE	tss_501bp	hCAGE UBERON:0002048	UBERON:0002048	lung	+	hCAGE	1	9.600929001372256	4810.0654296875	501
+5	FOXF1_lung_enhancer_deletion	ALT-junction	ALT	FOXF1	down	ATAC	tss_501bp	UBERON:0002048 ATAC-seq	UBERON:0002048	lung	.	ATAC-seq	1	0.25747503810181116	128.99499408900738	501
+5	FOXF1_lung_enhancer_deletion	ALT-junction	ALT	FOXF1	down	DNASE	tss_501bp	UBERON:0002048 DNase-seq	UBERON:0002048	lung	.	DNase-seq	1	1.6804676779253993	841.914306640625	501
+5	FOXF1_lung_enhancer_deletion	ALT-junction	ALT	FOXF1	down	CHIP_HISTONE	tss_501bp	UBERON:0002048 Histone ChIP-seq H3K27ac	UBERON:0002048	lung	.	Histone ChIP-seq	128	1021.2	5106.0	5

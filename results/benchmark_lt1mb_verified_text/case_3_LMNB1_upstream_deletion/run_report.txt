@@ -1,0 +1,8 @@
+case_id	3
+case	LMNB1_upstream_deletion
+coordinate_confidence	verified_liftover
+ontology_terms	UBERON:0000955
+outputs	RNA_SEQ,CAGE,PROCAP,ATAC,DNASE,CHIP_HISTONE,CHIP_TF,CONTACT_MAPS
+summary_rows	8
+comparison_rows	4
+primary_direction_matches	2/2
