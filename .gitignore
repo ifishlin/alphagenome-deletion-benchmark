@@ -28,3 +28,7 @@ results/benchmark_lt1mb_verified_validation/
 results/benchmark_mechanism_plots/case_[3-8]_*/
 results/benchmark_text/case_[3-9]_*/
 results/benchmark_text/plots/
+
+# Locally rendered shareable report artifacts.
+ALPHAGENOME_DELETION_REPORT.pdf
+ALPHAGENOME_DELETION_REPORT.print.html
