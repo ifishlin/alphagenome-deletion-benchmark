@@ -18,6 +18,7 @@ hijacking, promoter adoption, TAD-boundary disruption, and enhancer loss.
 
 ## Main results
 
+- [Full illustrated report](ALPHAGENOME_DELETION_REPORT.md)
 - [All-case summary](results/all_deletion_cases_summary.md)
 - [Verified <1-Mb analysis](results/benchmark_lt1mb_verified_analysis.md)
 - [Final >1-Mb track-selection rules](config/enhancer_hijacking_final_track_selection.md)
