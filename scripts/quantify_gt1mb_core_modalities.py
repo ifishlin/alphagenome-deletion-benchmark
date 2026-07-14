@@ -27,6 +27,20 @@ REF_INPUT = {
     "EH04": "REF-right",
     "EH05": "REF-left",
 }
+DONOR_SIDE = {
+    "EH01": "right",
+    "EH02": "left",
+    "EH03": "right",
+    "EH04": "left",
+    "EH05": "right",
+}
+DONOR_REF_INPUT = {
+    "EH01": "REF-right",
+    "EH02": "REF-left",
+    "EH03": "REF-right",
+    "EH04": "REF-left",
+    "EH05": "REF-right",
+}
 PSEUDOCOUNT = 1e-6
 
 
@@ -62,7 +76,7 @@ def matrix_rect_mean(
 
 def add_comparison(rows: list[dict], case: dict, modality: str, metric: str,
                    ref_input: str, ref_value: float, alt_value: float,
-                   n_ref: int, n_alt: int, track: str) -> None:
+                   n_ref: int, n_alt: int, track: str, region_definition: str) -> None:
     log2_ratio = ""
     if modality != "Contact map":
         log2_ratio = math.log2((alt_value + PSEUDOCOUNT) / (ref_value + PSEUDOCOUNT))
@@ -72,6 +86,7 @@ def add_comparison(rows: list[dict], case: dict, modality: str, metric: str,
         "target": case["target_gene"],
         "modality": modality,
         "metric": metric,
+        "region_definition": region_definition,
         "ref_input": ref_input,
         "alt_input": "ALT-junction",
         "ref_mean": ref_value,
@@ -98,7 +113,8 @@ def main() -> None:
         cid = case["case_id"]
         specs = {name: base.spec(case, name) for name in ("REF-left", "REF-right", "ALT-junction")}
         ref_name = REF_INPUT[cid]
-        needed = (ref_name, "ALT-junction")
+        donor_ref_name = DONOR_REF_INPUT[cid]
+        needed = ("REF-left", "REF-right", "ALT-junction")
         sequences = {name: build_input(specs[name], base.FASTA, fai) for name in needed}
         terms = selected.DETAIL[cid]["ontology"]
 
@@ -117,7 +133,7 @@ def main() -> None:
         if rna_selection is None:
             raise RuntimeError(f"{cid}: RNA-seq track unavailable")
         rna_values = {}
-        for name in needed:
+        for name in (ref_name, "ALT-junction"):
             data = predictions[name].get(dc.OutputType.RNA_SEQ)
             signal, resolution, _ = selected.signal(data, rna_selection)
             gene_start, gene_end = selected.DETAIL[cid]["gene_span"]
@@ -130,13 +146,16 @@ def main() -> None:
             rna_values[ref_name][0], rna_values["ALT-junction"][0],
             rna_values[ref_name][1], rna_values["ALT-junction"][1],
             rna_selection["metadata"],
+            "mean selected-track signal across the full target gene body",
         )
 
         h3_ref = predictions[ref_name].get(dc.OutputType.CHIP_HISTONE)
         h3_selection = selected.choose(h3_ref, cid, "CHIP_HISTONE")
         if h3_selection is not None:
-            h3_values = {}
-            for name in needed:
+            donor_interval = ((524_288, 524_288 + 50_000) if DONOR_SIDE[cid] == "right"
+                              else (524_288 - 50_000, 524_288))
+            promoter_values = {}
+            for name in (ref_name, "ALT-junction"):
                 data = predictions[name].get(dc.OutputType.CHIP_HISTONE)
                 signal, resolution, _ = selected.signal(data, h3_selection)
                 detail = selected.DETAIL[cid]
@@ -144,21 +163,33 @@ def main() -> None:
                 tss = base.project(specs[name], case["chrom"], tss_genomic)
                 if tss is None:
                     raise RuntimeError(f"{cid}: TSS is not present in {name}")
-                h3_values[name] = {
-                    "target_promoter_plusminus2kb_mean": vector_mean(signal, resolution, (tss - 2_000, tss + 2_001)),
-                    "junction_proxy_plusminus50kb_mean": vector_mean(signal, resolution, (524_288 - 50_000, 524_288 + 50_001)),
-                }
-            for metric in h3_values[ref_name]:
-                add_comparison(
-                    output_rows, case, "H3K27ac", metric, ref_name,
-                    h3_values[ref_name][metric][0], h3_values["ALT-junction"][metric][0],
-                    h3_values[ref_name][metric][1], h3_values["ALT-junction"][metric][1],
-                    h3_selection["metadata"],
-                )
+                promoter_values[name] = vector_mean(signal, resolution, (tss - 2_000, tss + 2_001))
+            add_comparison(
+                output_rows, case, "H3K27ac", "target_promoter_plusminus2kb_mean", ref_name,
+                promoter_values[ref_name][0], promoter_values["ALT-junction"][0],
+                promoter_values[ref_name][1], promoter_values["ALT-junction"][1],
+                h3_selection["metadata"],
+                "mean selected-track H3K27ac at target TSS +/-2 kb; ALT compared with target-containing REF",
+            )
+
+            donor_values = {}
+            for name in (donor_ref_name, "ALT-junction"):
+                data = predictions[name].get(dc.OutputType.CHIP_HISTONE)
+                signal, resolution, _ = selected.signal(data, h3_selection)
+                donor_values[name] = vector_mean(signal, resolution, donor_interval)
+            add_comparison(
+                output_rows, case, "H3K27ac",
+                f"donor_{DONOR_SIDE[cid]}_junction_0to50kb_mean", donor_ref_name,
+                donor_values[donor_ref_name][0], donor_values["ALT-junction"][0],
+                donor_values[donor_ref_name][1], donor_values["ALT-junction"][1],
+                h3_selection["metadata"],
+                f"mean selected-track H3K27ac for the same donor genomic flank in donor-containing REF and ALT; "
+                + ("junction 0 to +50 kb" if DONOR_SIDE[cid] == "right" else "junction -50 to 0 kb"),
+            )
 
         contacts = {}
         contact_selection = None
-        for name in needed:
+        for name in (ref_name, "ALT-junction"):
             print(cid, "contact", name, flush=True)
             result = model.predict_sequence(
                 sequences[name], requested_outputs=[dc.OutputType.CONTACT_MAPS], ontology_terms=None
@@ -171,7 +202,9 @@ def main() -> None:
             contacts[name] = (matrix, int(result.resolution))
 
         contact_values = {}
-        for name in needed:
+        donor_interval = ((524_288, 524_288 + 50_000) if DONOR_SIDE[cid] == "right"
+                          else (524_288 - 50_000, 524_288))
+        for name in (ref_name, "ALT-junction"):
             detail = selected.DETAIL[cid]
             tss_genomic = detail["gene_span"][0] if detail["strand"] == "+" else detail["gene_span"][1] - 1
             tss = base.project(specs[name], case["chrom"], tss_genomic)
@@ -179,20 +212,23 @@ def main() -> None:
             contact_values[name] = matrix_rect_mean(
                 matrix, resolution,
                 (tss - 10_000, tss + 10_001),
-                (524_288 - 50_000, 524_288 + 50_001),
+                donor_interval,
             )
         add_comparison(
             output_rows, case, "Contact map",
-            "target_promoter_plusminus10kb_to_junction_plusminus50kb_mean",
+            f"target_promoter_plusminus10kb_to_donor_{DONOR_SIDE[cid]}_junction_0to50kb_mean",
             ref_name, contact_values[ref_name][0], contact_values["ALT-junction"][0],
             contact_values[ref_name][1], contact_values["ALT-junction"][1],
             contact_selection["metadata"],
+            "mean signed contact score between target TSS +/-10 kb and junction "
+            + ("right side 0 to +50 kb" if DONOR_SIDE[cid] == "right" else "left side -50 to 0 kb")
+            + "; ALT is compared with a position-matched local window in target-containing REF because target and donor are not together in either REF 1-Mb input",
         )
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     fields = list(output_rows[0])
     with OUT.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields, delimiter="\t")
+        writer = csv.DictWriter(handle, fieldnames=fields, delimiter="\t", lineterminator="\n")
         writer.writeheader()
         writer.writerows(output_rows)
     print(OUT, flush=True)
