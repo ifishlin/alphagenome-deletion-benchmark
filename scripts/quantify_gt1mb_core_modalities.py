@@ -103,9 +103,10 @@ def add_comparison(rows: list[dict], case: dict, modality: str, metric: str,
 
 
 def add_alt_absolute(rows: list[dict], case: dict, modality: str, metric: str,
-                     alt_value: float, n_alt: int, track: str,
+                     baseline_value: float, alt_value: float,
+                     n_baseline: int, n_alt: int, track: str,
                      region_definition: str) -> None:
-    """Record an ALT absolute signal; REF is deliberately not the core metric."""
+    """Record an ALT absolute signal against a within-donor ALT baseline."""
     rows.append({
         "case_id": case["case_id"],
         "case": case["case_name"],
@@ -113,13 +114,13 @@ def add_alt_absolute(rows: list[dict], case: dict, modality: str, metric: str,
         "modality": modality,
         "metric": metric,
         "region_definition": region_definition,
-        "ref_input": "",
+        "ref_input": "ALT donor-bin median baseline",
         "alt_input": "ALT-junction",
-        "ref_mean": "",
+        "ref_mean": baseline_value,
         "alt_mean": alt_value,
-        "delta_mean": "",
-        "log2_ratio_mean": "",
-        "n_values_ref": "",
+        "delta_mean": alt_value - baseline_value,
+        "log2_ratio_mean": math.log2((alt_value + PSEUDOCOUNT) / (baseline_value + PSEUDOCOUNT)),
+        "n_values_ref": n_baseline,
         "n_values_alt": n_alt,
         "track": track,
     })
@@ -268,11 +269,18 @@ def main() -> None:
         relative_hi = best_interval[1] - JUNCTION
         if donor_h3_signal is not None:
             donor_value, donor_n = vector_mean(donor_h3_signal, donor_h3_resolution, best_interval)
+            all_donor_h3 = [
+                vector_mean(donor_h3_signal, donor_h3_resolution, interval)[0]
+                for interval in donor_bins(DONOR_SIDE[cid])
+            ]
+            donor_baseline = float(np.nanmedian(all_donor_h3))
+            donor_percentile = 100.0 * sum(value <= donor_value for value in all_donor_h3) / len(all_donor_h3)
             add_alt_absolute(
                 output_rows, case, "H3K27ac",
                 f"alt_selected_donor_{DONOR_SIDE[cid]}_50kb_bin_absolute_mean",
-                donor_value, donor_n, h3_selection["metadata"],
-                f"absolute mean selected-track H3K27ac in ALT for the donor bin selected by maximum target-promoter contact; ALT-relative bin {relative_lo/1000:g} to {relative_hi/1000:g} kb",
+                donor_baseline, donor_value, len(all_donor_h3), donor_n,
+                h3_selection["metadata"],
+                f"absolute mean selected-track H3K27ac in ALT for the donor bin selected by maximum target-promoter contact; ALT-relative bin {relative_lo/1000:g} to {relative_hi/1000:g} kb; baseline is the median of all {len(all_donor_h3)} consecutive ALT donor-side bin means (50-kb bins plus the terminal remainder); candidate percentile={donor_percentile:.1f}",
             )
         add_comparison(
             output_rows, case, "Contact map",
