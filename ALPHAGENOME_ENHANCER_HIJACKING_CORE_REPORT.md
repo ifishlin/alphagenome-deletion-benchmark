@@ -64,23 +64,23 @@ tissue-specific validation.
   little change; a negative value argues against enhancer hijacking when the
   expected outcome is activation. For example, FGF9 `+1.375` corresponds to
   approximately `2^1.375 = 2.6-fold` higher RNA signal.
+- **Reference terms:** the `target-containing REF` is the reference input from
+  the breakpoint side that contains the target gene. The `donor-containing
+  REF` is the reference input from the other breakpoint side; it contains the
+  DNA that becomes joined next to the target gene in ALT.
 - **H3K27ac:** two `log2(ALT/REF)` values are shown as
-  `target promoter; donor-side junction proxy`. The promoter is the target TSS
-  +/-2 kb and is compared with the target-containing REF. The donor proxy is
-  the 50-kb interval immediately across the junction and is compared with the
-  donor-containing REF, so the same genomic donor flank is measured before and
-  after rearrangement. Positive promoter signal supports target promoter
-  activation. For the donor flank, a positive value means increased H3K27ac
-  after rearrangement and a negative value means decreased H3K27ac; however,
-  enhancer hijacking does not require an increase if the donor enhancer was
-  already active. The raw ALT signal and exact enhancer location must also be
-  considered. FGF9 `+1.027; -0.213` means approximately 2.0-fold promoter
-  increase and 0.86-fold donor-side signal.
-- **Donor-side junction proxy:** FGF9, MYC, and LMO2 are on the left side of the
-  ALT junction, so their donor proxy is the right-side interval `0 to +50 kb`.
-  PAX3 and MNX1 are on the right side, so their donor proxy is the left-side
-  interval `-50 to 0 kb`. Position 0 is the breakpoint in REF and the joined
-  breakpoint in ALT.
+  `target promoter; donor-side junction proxy`. The target-promoter value
+  compares H3K27ac at the same target TSS +/-2 kb in ALT and the
+  target-containing REF. The donor value compares the same 50-kb donor DNA
+  segment in ALT and the donor-containing REF. This segment is the first 50 kb
+  of donor sequence immediately next to the junction; position 0 is the joined
+  breakpoint in ALT. Positive promoter signal supports target-promoter
+  activation. For the donor segment, a positive value means increased H3K27ac
+  after rearrangement and a negative value means decreased H3K27ac. Enhancer
+  hijacking does not require an increase if the donor enhancer was already
+  active, and this 50-kb segment is only a proxy unless the exact enhancer is
+  known. FGF9 `+1.027; -0.213` means approximately 2.0-fold promoter increase
+  and 0.86-fold donor-side signal.
 - **Promoter-to-donor contact:** mean signed contact-map score between target
   TSS +/-10 kb and the same case-specific donor-side 50-kb interval defined
   above. Because target and donor are not together in either REF 1-Mb input,
