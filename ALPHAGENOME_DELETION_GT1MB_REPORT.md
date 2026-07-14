@@ -1,5 +1,16 @@
 # AlphaGenome deletion benchmark: deletions larger than 1 Mb
 
+## Purpose
+
+The purpose of this project is to determine whether AlphaGenome can detect
+enhancer hijacking caused by deletions larger than 1 Mb. We first test the
+method on published deletion cases in which enhancer hijacking is already
+known. A useful method should reproduce the expected chain of evidence: an
+active joined region, new contact with the target promoter, promoter activation,
+and increased target-gene transcription. Only after establishing performance on
+these known cases should the same workflow be used to screen new deletions for
+previously unrecognized enhancer hijacking.
+
 ## Scope
 
 This report contains five deletion cases larger than 1 Mb, evaluated with three
@@ -64,6 +75,12 @@ by +0.961 log2.
 **Model limitation.** Skeletal muscle is used for expression and H1-hESC for the
 contact map; both are proxies for the biological context of the deletion.
 
+**What to inspect.** Compare ALT with REF-left, which contains FGF9. In the
+RNA-seq and CAGE plots, look for higher ALT signal across the green gene body
+and at the black dashed TSS. In H3K27ac, inspect the blue promoter and the region
+joined to the right of the orange line. In the ALT contact map, inspect contacts
+between the white TSS line and the joined right-hand region.
+
 ### Expression
 
 ![FGF9 RNA-seq](results/enhancer_hijacking_selected_tracks/EH01_FGF9_deletion/RNA-seq_left_right_alt.png)
@@ -85,6 +102,12 @@ log2.
 
 **Model limitation.** The available expression and regulatory tracks do not
 exactly reproduce the embryonic limb-bud context.
+
+**What to inspect.** Compare ALT with REF-right, which contains PAX3. In RNA-seq
+and CAGE, inspect the green PAX3 body and black dashed TSS; ALT is higher, but the
+change is small. In H3K27ac, look for promoter activation and activity in the
+joined left-hand region; these are not observed. In the ALT contact map, inspect
+the PAX3 TSS contact with the joined left-hand region.
 
 ### Expression
 
@@ -108,6 +131,12 @@ agree.
 
 **Model limitation.** Neural-crest and brain tracks are proxies for the SK-N-MC
 neuroepithelioma context.
+
+**What to inspect.** Compare ALT with REF-left, which contains MYC. RNA-seq is
+higher across the MYC gene body, but CAGE does not increase at the TSS. No
+H3K27ac track is available, so use DNase only to inspect accessibility in the
+joined right-hand region. In the ALT contact map, inspect the MYC TSS contact
+with that region.
 
 ### Expression
 
@@ -134,6 +163,11 @@ the homologous REF-right input.
 the model input represents only the local synthetic junction. The myeloid
 tracks are also proxies for AML-U4366.
 
+**What to inspect.** Compare ALT with REF-right, which contains MNX1. Inspect RNA
+and CAGE at the MNX1 gene body and TSS. In H3K27ac, the joined left-hand region
+is active, but the MNX1 promoter does not increase. In the ALT contact map,
+inspect the MNX1 TSS contact with the joined left-hand region.
+
 ### Expression
 
 ![MNX1 RNA-seq](results/enhancer_hijacking_selected_tracks/EH04_MNX1_AML_U4366_deletion/RNA-seq_left_right_alt.png)
@@ -158,6 +192,11 @@ ALT increase at LMO2.
 **Model limitation.** Thymus and Jurkat are proxies for TA01. The breakpoint
 positions were inferred at approximately 10-kb Hi-C resolution rather than
 resolved at nucleotide level.
+
+**What to inspect.** Compare ALT with REF-left, which contains LMO2. RNA-seq and
+CAGE do not increase at the LMO2 gene body or TSS. H3K27ac is present in the
+joined right-hand region but does not increase at the LMO2 promoter. The ALT
+contact map does not show the requested LMO2 promoter–joined-region contact.
 
 ### Expression
 
