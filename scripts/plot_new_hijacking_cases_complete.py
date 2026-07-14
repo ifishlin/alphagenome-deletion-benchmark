@@ -71,7 +71,13 @@ def plot_1d(row,specs,signals,mod,outdir):
     y["ALT-junction - REF-left"]=y["ALT-junction"]-y["REF-left"]; y["ALT-junction - REF-right"]=y["ALT-junction"]-y["REF-right"]
     names=["REF-left","REF-right","ALT-junction","ALT-junction - REF-left","ALT-junction - REF-right"]
     colors=["#4a5568","#2b6cb0","#c53030","#805ad5","#dd6b20"]; byid={s["id"]:s for s in specs}
-    x=np.arange(len(y["REF-left"]))*res; center=524288; zoom=(x>=center-100000)&(x<=center+100000); gene=row["target_gene"]
+    x=np.arange(len(y["REF-left"]))*res; center=524288; gene=row["target_gene"]
+    alt_spec=next(s for s in specs if s["id"]=="ALT-junction")
+    alt_span=target_span(row,alt_spec)
+    zoom_half=100000
+    if alt_span:
+        zoom_half=max(zoom_half,max(abs(alt_span[0]-center),abs(alt_span[1]-center))+20000)
+    zoom=(x>=center-zoom_half)&(x<=center+zoom_half); zoom_kb=zoom_half/1000
     fig,ax=plt.subplots(5,2,figsize=(16,13),constrained_layout=True)
     for i,(name,color) in enumerate(zip(names,colors)):
         ax[i,0].plot(x/1000,y[name],color=color,lw=.8); ax[i,1].plot((x[zoom]-center)/1000,y[name][zoom],color=color,lw=.9)
@@ -89,10 +95,10 @@ def plot_1d(row,specs,signals,mod,outdir):
             lo,hi=span;ax[i,0].axvspan(lo/1000,hi/1000,color="#38a169",alpha=.25);ax[i,1].axvspan((lo-center)/1000,(hi-center)/1000,color="#38a169",alpha=.25)
             if i<3:
                 arrow="→" if ann["strand"]=="+" else "←"
-                ax[i,1].text(np.clip(((lo+hi)/2-center)/1000,-85,85),.9,f"{gene} ({ann['strand']}) {arrow}",transform=ax[i,1].get_xaxis_transform(),ha="center",color="#276749",fontweight="bold")
+                ax[i,1].text(np.clip(((lo+hi)/2-center)/1000,-zoom_kb+15,zoom_kb-15),.9,f"{gene} ({ann['strand']}) {arrow}",transform=ax[i,1].get_xaxis_transform(),ha="center",color="#276749",fontweight="bold")
         elif i<3:ax[i,1].text(.02,.88,f"{gene} not present in {source}",transform=ax[i,1].transAxes,color="#276749",fontweight="bold")
-        ax[i,1].set_xlim(-100,100)
-    ax[0,0].set_title(f"Full 1-Mb input; green=gene, blue=promoter, black=TSS, orange=junction");ax[0,1].set_title("Breakpoint / ALT junction +/-100 kb")
+        ax[i,1].set_xlim(-zoom_kb,zoom_kb)
+    ax[0,0].set_title(f"Full 1-Mb input; green=gene, blue=promoter, black=TSS, orange=junction");ax[0,1].set_title(f"Breakpoint / ALT junction +/-{zoom_kb:.0f} kb")
     ax[-1,0].set_xlabel("Sequence-relative position (kb)");ax[-1,1].set_xlabel("Position relative to breakpoint/junction (kb)")
     fig.suptitle(f"{row['case_id']} {row['case_name']} - {LABEL[mod]} | {DETAIL[row['case_id']]['proxy']}")
     fig.savefig(outdir/f"{LABEL[mod].replace(' ','_')}_left_right_alt.png",dpi=180);plt.close(fig);return True

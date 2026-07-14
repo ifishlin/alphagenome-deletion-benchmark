@@ -23,6 +23,11 @@ scores can be negative, so they are reported as `ALT - REF`, not as log2 ratios.
 The junction window is a common proxy and is not assumed to be the exact
 hijacked enhancer.
 
+In each figure, the left panel shows the full 1-Mb input centered on the
+breakpoint or ALT junction. The right panel is a target-aware zoom centered on
+the same position: it uses +/-100 kb when the target gene is nearby and expands
+when needed so that the complete target gene remains visible.
+
 ## Selected tracks and biological context
 
 One track was selected per case and modality before interpretation. The
@@ -87,7 +92,8 @@ activation.
 The deletion is expected to create a neo-loop that activates MYC. RNA-seq
 increases by +0.225 log2 and the selected contact summary changes by -0.0979,
 but no matching H3K27ac track was selected. The missing H3K27ac result is `NA`,
-not evidence of absent enhancer activity.
+not evidence of absent enhancer activity. MYC lies approximately 137-145 kb to
+the left of the junction, so the right RNA-seq panel is expanded to +/-165 kb.
 
 ![MYC RNA-seq](results/enhancer_hijacking_selected_tracks/EH03_SK_N_MC_MYC_deletion/RNA-seq_left_right_alt.png)
 
@@ -115,7 +121,8 @@ The deletion is expected to hijack RAG-region regulatory activity and activate
 LMO2. RNA-seq changes by -0.070 log2 and promoter H3K27ac by -0.059 log2, while
 junction-proxy H3K27ac increases by +0.798 log2 and the contact summary by
 +0.2550. Mechanistic changes without target activation are insufficient to call
-enhancer hijacking.
+enhancer hijacking. LMO2 lies approximately 299-331 kb to the left of the
+junction, so the right RNA-seq panel is expanded to +/-351 kb.
 
 ![LMO2 RNA-seq](results/enhancer_hijacking_selected_tracks/EH05_RAG2_LMO2_TA01_deletion/RNA-seq_left_right_alt.png)
 
