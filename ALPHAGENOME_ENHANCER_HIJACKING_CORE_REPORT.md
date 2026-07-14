@@ -51,19 +51,39 @@ tissue-specific validation.
 
 | Case | Expected target effect | RNA-seq gene body, log2 ALT/REF | H3K27ac (promoter log2 ALT/REF; candidate / donor baseline, percentile) | Strongest ALT promoter-donor-bin contact (bin from junction) | Core interpretation |
 |---|---|---|---|---|---|
-| FGF9 | FGF9 increase | **+1.375** | **+1.027; 93.138 / 73.708, P81.8** | **0.965**, +400 to +450 kb | RNA/promoter activation plus a positive distal donor-bin contact; candidate support |
-| EPHA4-PAX3 | PAX3 increase | **+0.093** | **+0.069; 37.285 / 37.285, P54.5** | **1.164**, -400 to -350 kb | Strong donor-bin contact but only weak target activation |
-| SK-N-MC-MYC | MYC increase | **+0.225** | **NA** | **1.733**, +150 to +200 kb | Positive donor-bin contact and weak RNA increase; enhancer activity remains unavailable |
-| MNX1 AML-U4366 | MNX1 increase | **+7.184** | **+2.278; 327.286 / 170.253, P100** | **0.909**, -200 to -150 kb | Strong RNA/promoter activation plus a positive donor-bin contact |
-| RAG2-LMO2 TA01 | LMO2 increase | **-0.070** | **-0.059; 198.462 / 64.757, P90.9** | **-0.281**, 0 to +50 kb | Donor acetylation is present, but no positive target-bin contact or target activation |
+| FGF9 | FGF9 increase | 🟢 **+1.375** | 🟢 **+1.027**; 🟢 **93.138 / 73.708, P81.8** | 🟢 **0.965**, +400 to +450 kb | Concordant support across all three modalities |
+| EPHA4-PAX3 | PAX3 increase | 🟡 **+0.093** | 🟡 **+0.069**; 🟡 **37.285 / 37.285, P54.5** | 🟢 **1.164**, -400 to -350 kb | Strong contact, but weak expression and enhancer-activity support |
+| SK-N-MC-MYC | MYC increase | 🟡 **+0.225** | ⚪ **NA** | 🟢 **1.733**, +150 to +200 kb | Strong contact with weak RNA support; H3K27ac unavailable |
+| MNX1 AML-U4366 | MNX1 increase | 🟢 **+7.184** | 🟢 **+2.278**; 🟢 **327.286 / 170.253, P100** | 🟢 **0.909**, -200 to -150 kb | Strongest concordant support across all three modalities |
+| RAG2-LMO2 TA01 | LMO2 increase | 🔴 **-0.070** | 🔴 **-0.059**; 🟢 **198.462 / 64.757, P90.9** | 🔴 **-0.281**, 0 to +50 kb | Active donor candidate alone; target activation and contact are unsupported |
+
+Color is applied to **individual numerical results only** and indicates
+exploratory support strength, not statistical significance:
+🟢 strong/supportive; 🟡 weak, borderline, or incomplete; 🔴 opposite to the
+expected activation mechanism; ⚪ unavailable. The labels combine effect
+direction and within-case baselines; no replicate-based p-values are available.
+For reproducibility, green was assigned to RNA/promoter `log2(ALT/REF) >= 1`,
+donor H3K27ac percentile `>= 80`, or contact score `> 0.5`; smaller positive
+RNA/promoter effects and donor percentiles below 80 are yellow; values at or
+below zero are red when activation is expected.
 
 ### How to interpret the numbers
 
+- **What AlphaGenome returns:** according to the AlphaGenome output metadata
+  documentation, RNA-seq is a **normalized read signal at 1-bp resolution**;
+  H3K27ac is ChIP-seq **fold-change over control, summed within each 128-bp
+  bin**; and contact maps are **log-fold contact frequency over the expectation
+  for that genomic distance, at 2,048-bp resolution**. Thus, RNA and H3K27ac
+  values are not raw read counts, while a contact value of zero means the
+  distance-adjusted expectation, positive means above expectation, and negative
+  means below expectation. Source: [AlphaGenome model output metadata](https://www.alphagenomedocs.com/exploring_model_metadata.html).
 - **RNA-seq:** mean signal across the target gene body, reported as
-  `log2(ALT/REF)`. A positive value supports target-gene activation; zero means
-  little change; a negative value argues against enhancer hijacking when the
-  expected outcome is activation. For example, FGF9 `+1.375` corresponds to
-  approximately `2^1.375 = 2.6-fold` higher RNA signal.
+  `log2(ALT/REF)`. The underlying AlphaGenome values being averaged are
+  normalized RNA-seq read signals. A positive ratio supports target-gene
+  activation; zero means little change; a negative value argues against
+  enhancer hijacking when the expected outcome is activation. For example,
+  FGF9 `+1.375` corresponds to approximately `2^1.375 = 2.6-fold` higher
+  normalized RNA signal.
 - **Reference terms:** the `target-containing REF` is the reference input from
   the breakpoint side that contains the target gene. The `donor-containing
   REF` is the reference input from the other breakpoint side; it contains the
@@ -73,7 +93,9 @@ tissue-specific validation.
   compares H3K27ac at the same target TSS +/-2 kb in ALT and the
   target-containing REF. The donor value is the **absolute ALT mean**, without
   division by REF, in the same 50-kb donor bin selected by maximum target
-  contact. It asks whether that candidate region is acetylated after
+  contact. The underlying values are predicted fold-change over ChIP control,
+  summed per 128-bp bin; the reported number is their mean across the selected
+  50-kb region. It asks whether that candidate region is acetylated after
   rearrangement, not whether acetylation increased. Its baseline is the median
   H3K27ac mean across all consecutive bins spanning that case's ALT donor side
   (ten 50-kb bins plus the terminal remainder). `P81.8`, for example, means the
@@ -81,11 +103,13 @@ tissue-specific validation.
   is case- and track-specific; values should not be compared across tracks.
 - **Promoter-to-donor contact:** the complete donor half of the 1-Mb ALT input
   is divided into consecutive 50-kb bins. For each bin, the mean signed contact
-  with the target TSS +/-10 kb is calculated; the table reports the highest ALT
-  value and that bin's distance from the junction. Positive is more supportive
-  than negative, but selecting the maximum is exploratory and must be combined
-  with H3K27ac and RNA. A position-matched REF score and ALT-REF delta are kept
-  in the TSV as supplementary context, not as the core contact metric.
+  with the target TSS +/-10 kb is calculated. Each underlying AlphaGenome value
+  is log-fold contact over the genomic-distance expectation; the table reports
+  the highest ALT target-to-bin mean and that bin's distance from the junction.
+  Positive is more supportive than negative, but selecting the maximum is
+  exploratory and must be combined with H3K27ac and RNA. A position-matched REF
+  score and ALT-REF delta are kept in the TSV as supplementary context, not as
+  the core contact metric.
 - For an activation-type enhancer-hijacking case, positive RNA, positive
   promoter/enhancer activity, and positive contact change provide the most
   coherent support. A larger number is not automatically "better" in general;
