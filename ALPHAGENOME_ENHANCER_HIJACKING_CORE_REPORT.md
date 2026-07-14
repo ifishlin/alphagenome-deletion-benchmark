@@ -51,16 +51,19 @@ tissue-specific validation.
 
 | Case | Expected target effect | RNA-seq gene body, log2 ALT/REF | H3K27ac (promoter log2 ALT/REF; candidate / donor baseline, percentile) | Strongest ALT promoter-donor-bin contact (bin from junction) | Core interpretation |
 |---|---|---|---|---|---|
-| FGF9 | FGF9 increase | 🟢 **+1.375** | 🟢 **+1.027**; 🟢 **93.138 / 73.708, P81.8** | 🟢 **0.965**, +400 to +450 kb | Concordant support across all three modalities |
-| EPHA4-PAX3 | PAX3 increase | 🟡 **+0.093** | 🟡 **+0.069**; 🟡 **37.285 / 37.285, P54.5** | 🟢 **1.164**, -400 to -350 kb | Strong contact, but weak expression and enhancer-activity support |
-| SK-N-MC-MYC | MYC increase | 🟡 **+0.225** | ⚪ **NA** | 🟢 **1.733**, +150 to +200 kb | Strong contact with weak RNA support; H3K27ac unavailable |
-| MNX1 AML-U4366 | MNX1 increase | 🟢 **+7.184** | 🟢 **+2.278**; 🟢 **327.286 / 170.253, P100** | 🟢 **0.909**, -200 to -150 kb | Strongest concordant support across all three modalities |
-| RAG2-LMO2 TA01 | LMO2 increase | 🔴 **-0.070** | 🔴 **-0.059**; 🟢 **198.462 / 64.757, P90.9** | 🔴 **-0.281**, 0 to +50 kb | Active donor candidate alone; target activation and contact are unsupported |
+| FGF9 | FGF9 increase | <span style="color:#1a7f37"><strong>+1.375</strong></span> | <span style="color:#1a7f37"><strong>+1.027</strong></span>; <span style="color:#1a7f37"><strong>93.138 / 73.708, P81.8</strong></span> | <span style="color:#1a7f37"><strong>0.965</strong></span>, +400 to +450 kb | Concordant support across all three modalities |
+| EPHA4-PAX3 | PAX3 increase | <span style="color:#9a6700"><strong>+0.093</strong></span> | <span style="color:#9a6700"><strong>+0.069</strong></span>; <span style="color:#9a6700"><strong>37.285 / 37.285, P54.5</strong></span> | <span style="color:#1a7f37"><strong>1.164</strong></span>, -400 to -350 kb | Strong contact, but weak expression and enhancer-activity support |
+| SK-N-MC-MYC | MYC increase | <span style="color:#9a6700"><strong>+0.225</strong></span> | <span style="color:#656d76"><strong>NA</strong></span> | <span style="color:#1a7f37"><strong>1.733</strong></span>, +150 to +200 kb | Strong contact with weak RNA support; H3K27ac unavailable |
+| MNX1 AML-U4366 | MNX1 increase | <span style="color:#1a7f37"><strong>+7.184</strong></span> | <span style="color:#1a7f37"><strong>+2.278</strong></span>; <span style="color:#1a7f37"><strong>327.286 / 170.253, P100</strong></span> | <span style="color:#1a7f37"><strong>0.909</strong></span>, -200 to -150 kb | Strongest concordant support across all three modalities |
+| RAG2-LMO2 TA01 | LMO2 increase | <span style="color:#cf222e"><strong>-0.070</strong></span> | <span style="color:#cf222e"><strong>-0.059</strong></span>; <span style="color:#1a7f37"><strong>198.462 / 64.757, P90.9</strong></span> | <span style="color:#cf222e"><strong>-0.281</strong></span>, 0 to +50 kb | Active donor candidate alone; target activation and contact are unsupported |
 
 Color is applied to **individual numerical results only** and indicates
 exploratory support strength, not statistical significance:
-🟢 strong/supportive; 🟡 weak, borderline, or incomplete; 🔴 opposite to the
-expected activation mechanism; ⚪ unavailable. The labels combine effect
+<span style="color:#1a7f37"><strong>green</strong></span> = strong/supportive;
+<span style="color:#9a6700"><strong>amber</strong></span> = weak, borderline, or incomplete;
+<span style="color:#cf222e"><strong>red</strong></span> = opposite to the expected
+activation mechanism; <span style="color:#656d76"><strong>gray</strong></span> =
+unavailable. The labels combine effect
 direction and within-case baselines; no replicate-based p-values are available.
 For reproducibility, green was assigned to RNA/promoter `log2(ALT/REF) >= 1`,
 donor H3K27ac percentile `>= 80`, or contact score `> 0.5`; smaller positive
