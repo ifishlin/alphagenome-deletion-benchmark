@@ -34,14 +34,29 @@ across the gene body. The table tests these five steps directly.
 Only FGF9 satisfies all five observed criteria. Checks indicate that the
 requested pattern was visible; they do not represent a statistical test.
 
+## Case sources
+
+- **FGF9:** this study; no external source paper.
+- **EPHA4–PAX3:** Lupiáñez DG et al. *Disruptions of topological chromatin
+  domains cause pathogenic rewiring of gene-enhancer interactions.* Cell
+  (2015). [DOI: 10.1016/j.cell.2015.04.004](https://doi.org/10.1016/j.cell.2015.04.004).
+- **SK-N-MC–MYC:** Wang X et al. *Genome-wide detection of enhancer-hijacking
+  events from chromatin interaction data in rearranged genomes.* Nature Methods
+  (2021). [DOI: 10.1038/s41592-021-01164-w](https://doi.org/10.1038/s41592-021-01164-w).
+- **MNX1 AML-U4366:** Sollier E et al. *Enhancer Hijacking Discovery in Acute
+  Myeloid Leukemia by Pyjacker Identifies MNX1 Activation via Deletion 7q.*
+  Blood Cancer Discovery (2025).
+  [DOI: 10.1158/2643-3230.BCD-24-0278](https://doi.org/10.1158/2643-3230.BCD-24-0278).
+- **RAG2–LMO2 TA01:** *Hi-C for genome-wide detection of enhancer-hijacking
+  rearrangements in routine lymphoid cancer biopsies.* bioRxiv (2025), preprint.
+  [DOI: 10.1101/2025.03.15.643352](https://doi.org/10.1101/2025.03.15.643352).
+
 **Figure legend:** green = gene body; arrow = strand; blue = promoter; black
 dashed line = TSS; orange dotted line = breakpoint or ALT junction.
 
 ---
 
 ## 1. FGF9 deletion
-
-**Source.** This study; no external source paper.
 
 **Expression result.** Skeletal-muscle RNA-seq changes by +1.375 log2 and CAGE
 by +0.961 log2.
@@ -65,10 +80,6 @@ contact map; both are proxies for the biological context of the deletion.
 
 ## 2. EPHA4–PAX3 boundary deletion
 
-**Source.** Lupiáñez DG et al. *Disruptions of topological chromatin domains
-cause pathogenic rewiring of gene-enhancer interactions.* Cell (2015).
-[DOI: 10.1016/j.cell.2015.04.004](https://doi.org/10.1016/j.cell.2015.04.004).
-
 **Expression result.** PAX3 RNA-seq changes by +0.093 log2 and CAGE by +0.071
 log2.
 
@@ -90,10 +101,6 @@ exactly reproduce the embryonic limb-bud context.
 ---
 
 ## 3. SK-N-MC–MYC deletion
-
-**Source.** Wang X et al. *Genome-wide detection of enhancer-hijacking events
-from chromatin interaction data in rearranged genomes.* Nature Methods (2021).
-[DOI: 10.1038/s41592-021-01164-w](https://doi.org/10.1038/s41592-021-01164-w).
 
 **Expression result.** Neural-crest RNA-seq is higher in ALT than REF, whereas
 brain CAGE is unchanged or lower. The two primary expression modalities do not
@@ -120,11 +127,6 @@ neuroepithelioma context.
 
 ## 4. MNX1 AML-U4366 deletion
 
-**Source.** Sollier E et al. *Enhancer Hijacking Discovery in Acute Myeloid
-Leukemia by Pyjacker Identifies MNX1 Activation via Deletion 7q.* Blood Cancer
-Discovery (2025).
-[DOI: 10.1158/2643-3230.BCD-24-0278](https://doi.org/10.1158/2643-3230.BCD-24-0278).
-
 **Expression result.** RNA and CAGE signal is present at MNX1 in ALT relative to
 the homologous REF-right input.
 
@@ -149,10 +151,6 @@ tracks are also proxies for AML-U4366.
 ---
 
 ## 5. RAG2–LMO2 TA01 deletion
-
-**Source.** *Hi-C for genome-wide detection of enhancer-hijacking rearrangements
-in routine lymphoid cancer biopsies.* bioRxiv (2025), preprint.
-[DOI: 10.1101/2025.03.15.643352](https://doi.org/10.1101/2025.03.15.643352).
 
 **Expression result.** Thymus RNA-seq and Jurkat CAGE do not show the expected
 ALT increase at LMO2.
