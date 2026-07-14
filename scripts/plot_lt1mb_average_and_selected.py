@@ -80,6 +80,26 @@ def target_rel(spec:dict,target:dict)->int|None:
         if pos is not None:return pos
     return None
 
+def annotation_rel(spec:dict,target:dict)->dict[str,Any]:
+    strand=target["strand"];tss=target["start"] if strand=="+" else target["end"]-1
+    core=(tss-2000,tss+500) if strand=="+" else (tss-500,tss+2000)
+    extended=(tss-5000,tss+2000) if strand=="+" else (tss-2000,tss+5000)
+    def interval(span):
+        a=project_position(spec,target["chrom"],span[0]);b=project_position(spec,target["chrom"],span[1]-1)
+        return None if a is None or b is None else (min(a,b),max(a,b))
+    return {"strand":strand,"tss":project_position(spec,target["chrom"],tss),
+            "gene":interval((target["start"],target["end"])),"core":interval(core),"extended":interval(extended)}
+
+def mark_1d(axis,ann:dict[str,Any],origin:int=0,show_label:bool=True)->None:
+    conv=lambda x:(x-origin)/1000
+    if ann["extended"]:axis.axvspan(conv(ann["extended"][0]),conv(ann["extended"][1]),color="#90cdf4",alpha=.14)
+    if ann["core"]:axis.axvspan(conv(ann["core"][0]),conv(ann["core"][1]),color="#3182ce",alpha=.28)
+    if ann["gene"]:
+        lo,hi=ann["gene"];axis.axvspan(conv(lo),conv(hi),color="#38a169",alpha=.22)
+        if show_label:
+            arrow="→" if ann["strand"]=="+" else "←";axis.text(conv((lo+hi)//2),.9,f"({ann['strand']}) {arrow}",transform=axis.get_xaxis_transform(),ha="center",color="#276749",fontweight="bold")
+    if ann["tss"] is not None:axis.axvline(conv(ann["tss"]),color="#1a202c",ls="--",lw=.9)
+
 def plot_pair(case,target,mod,ref,alt,refspec,altspec,path,title_suffix):
     if ref is None or alt is None:return False
     yr,rr=ref; ya,ra=alt
@@ -90,10 +110,10 @@ def plot_pair(case,target,mod,ref,alt,refspec,altspec,path,title_suffix):
     br=(xr>=pr-half)&(xr<=pr+half);ba=(xa>=pa-half)&(xa<=pa+half)
     n=min(br.sum(),ba.sum());dr=yr[br][:n];da=ya[ba][:n]
     fig,ax=plt.subplots(2,2,figsize=(15,7),constrained_layout=True)
-    ax[0,0].plot(xr/1000,yr,lw=.7,color="#4a5568");ax[0,0].axvline(pr/1000,ls="--",c="black",lw=.7);ax[0,0].set_title(refspec["id"])
-    ax[0,1].plot(xa/1000,ya,lw=.7,color="#c53030");ax[0,1].axvline(pa/1000,ls="--",c="black",lw=.7);ax[0,1].set_title(altspec["id"])
+    ax[0,0].plot(xr/1000,yr,lw=.7,color="#4a5568");mark_1d(ax[0,0],annotation_rel(refspec,target));ax[0,0].set_title(refspec["id"])
+    ax[0,1].plot(xa/1000,ya,lw=.7,color="#c53030");mark_1d(ax[0,1],annotation_rel(altspec,target));ax[0,1].set_title(altspec["id"])
     rel=(np.arange(n)-n//2)*rr/1000
-    ax[1,0].plot(rel,dr,label="REF",c="#4a5568",lw=.8);ax[1,0].plot(rel,da,label="ALT",c="#c53030",lw=.8);ax[1,0].axvline(0,ls="--",c="black",lw=.7);ax[1,0].legend();ax[1,0].set_title(f"{target['name']} TSS ±100 kb")
+    ax[1,0].plot(rel,dr,label="REF",c="#4a5568",lw=.8);ax[1,0].plot(rel,da,label="ALT",c="#c53030",lw=.8);ax[1,0].axvline(0,ls="--",c="black",lw=.7);ax[1,0].legend();ax[1,0].set_title(f"{target['name']} ({target['strand']}) TSS ±100 kb")
     ax[1,1].plot(rel,da-dr,c="#805ad5",lw=.8);ax[1,1].axhline(0,c="black",lw=.6);ax[1,1].axvline(0,ls="--",c="black",lw=.7);ax[1,1].set_title("ALT − REF, target-aligned")
     for a in ax.ravel():a.grid(alpha=.15);a.set_xlabel("kb")
     fig.suptitle(f"Case {case['id']} {target['name']} — {LABEL[mod]} — {title_suffix}")
@@ -110,10 +130,12 @@ def plot_contact(case,target,ref,alt,refspec,altspec,path,title_suffix):
     fig,ax=plt.subplots(1,2,figsize=(12,5),constrained_layout=True)
     for z,m,spec,name in zip(ax,[r,a],[refspec,altspec],["REF","ALT"]):
         vmax=float(np.nanpercentile(m,99)) or 1;z.imshow(m,origin="lower",cmap="magma",vmin=0,vmax=vmax)
-        p=target_rel(spec,target)
-        if p is not None:z.axvline(p/res,c="cyan",lw=.8);z.axhline(p/res,c="cyan",lw=.8)
+        ann=annotation_rel(spec,target);p=ann["tss"]
+        if ann["core"]:
+            lo,hi=ann["core"][0]/res,ann["core"][1]/res;z.axvspan(lo,hi,color="#3182ce",alpha=.18);z.axhspan(lo,hi,color="#3182ce",alpha=.18)
+        if p is not None:z.axvline(p/res,c="white",ls="--",lw=.8);z.axhline(p/res,c="white",ls="--",lw=.8)
         z.set_title(name)
-    fig.suptitle(f"Case {case['id']} {target['name']} — contact maps — {title_suffix}")
+    arrow="→" if target["strand"]=="+" else "←";fig.suptitle(f"Case {case['id']} {target['name']} ({target['strand']}) {arrow} — contact maps — {title_suffix}")
     fig.savefig(path,dpi=170);plt.close(fig);return True
 
 def main():

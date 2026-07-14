@@ -40,6 +40,17 @@ def target_span(row,s):
     lo,hi=DETAIL[row["case_id"]]["gene_span"]; a=project(s,row["chrom"],lo); b=project(s,row["chrom"],hi-1)
     return None if a is None or b is None else (min(a,b),max(a,b))
 
+def regulatory_spans(row, s):
+    """Project strand-aware TSS/promoter annotations into an input sequence."""
+    detail=DETAIL[row["case_id"]];lo,hi=detail["gene_span"];strand=detail.get("strand","+")
+    tss=lo if strand=="+" else hi-1
+    core=(tss-2000,tss+500) if strand=="+" else (tss-500,tss+2000)
+    extended=(tss-5000,tss+2000) if strand=="+" else (tss-2000,tss+5000)
+    def projected(interval):
+        a=project(s,row["chrom"],interval[0]);b=project(s,row["chrom"],interval[1]-1)
+        return None if a is None or b is None else (min(a,b),max(a,b))
+    return {"strand":strand,"tss":project(s,row["chrom"],tss),"core":projected(core),"extended":projected(extended)}
+
 def selected(data,mod):
     if data is None:return None
     idx=[]
@@ -67,12 +78,21 @@ def plot_1d(row,specs,signals,mod,outdir):
         for a in ax[i]:a.grid(alpha=.15)
         ax[i,0].axvline(center/1000,color="#dd6b20",ls=":",lw=1.1);ax[i,1].axvline(0,color="#dd6b20",ls=":",lw=1.1);ax[i,0].set_ylabel(name)
         source=name if name in byid else "ALT-junction"; span=target_span(row,byid[source])
+        ann=regulatory_spans(row,byid[source])
+        if ann["extended"]:
+            elo,ehi=ann["extended"];ax[i,0].axvspan(elo/1000,ehi/1000,color="#90cdf4",alpha=.14);ax[i,1].axvspan((elo-center)/1000,(ehi-center)/1000,color="#90cdf4",alpha=.14)
+        if ann["core"]:
+            plo,phi=ann["core"];ax[i,0].axvspan(plo/1000,phi/1000,color="#3182ce",alpha=.28);ax[i,1].axvspan((plo-center)/1000,(phi-center)/1000,color="#3182ce",alpha=.28)
+        if ann["tss"] is not None:
+            tp=ann["tss"];ax[i,0].axvline(tp/1000,color="#1a202c",ls="--",lw=.9);ax[i,1].axvline((tp-center)/1000,color="#1a202c",ls="--",lw=.9)
         if span:
             lo,hi=span;ax[i,0].axvspan(lo/1000,hi/1000,color="#38a169",alpha=.25);ax[i,1].axvspan((lo-center)/1000,(hi-center)/1000,color="#38a169",alpha=.25)
-            if i<3:ax[i,1].text(np.clip(((lo+hi)/2-center)/1000,-85,85),.9,gene,transform=ax[i,1].get_xaxis_transform(),ha="center",color="#276749",fontweight="bold")
+            if i<3:
+                arrow="→" if ann["strand"]=="+" else "←"
+                ax[i,1].text(np.clip(((lo+hi)/2-center)/1000,-85,85),.9,f"{gene} ({ann['strand']}) {arrow}",transform=ax[i,1].get_xaxis_transform(),ha="center",color="#276749",fontweight="bold")
         elif i<3:ax[i,1].text(.02,.88,f"{gene} not present in {source}",transform=ax[i,1].transAxes,color="#276749",fontweight="bold")
         ax[i,1].set_xlim(-100,100)
-    ax[0,0].set_title(f"Full 1-Mb input; green = {gene}; orange = breakpoint/junction");ax[0,1].set_title("Breakpoint / ALT junction +/-100 kb")
+    ax[0,0].set_title(f"Full 1-Mb input; green=gene, blue=promoter, black=TSS, orange=junction");ax[0,1].set_title("Breakpoint / ALT junction +/-100 kb")
     ax[-1,0].set_xlabel("Sequence-relative position (kb)");ax[-1,1].set_xlabel("Position relative to breakpoint/junction (kb)")
     fig.suptitle(f"{row['case_id']} {row['case_name']} - {LABEL[mod]} | {DETAIL[row['case_id']]['proxy']}")
     fig.savefig(outdir/f"{LABEL[mod].replace(' ','_')}_left_right_alt.png",dpi=180);plt.close(fig);return True
@@ -92,10 +112,15 @@ def plot_contacts(row,specs,data,outdir):
         m=mats[name];diff=" - " in name;v=float(np.nanpercentile(np.abs(m) if diff else m,99)) or 1
         a.imshow(m,origin="lower",extent=(0,end,0,end),cmap="coolwarm" if diff else "magma",vmin=-v if diff else 0,vmax=v)
         a.axvline(524.288,color="#dd6b20",ls=":",lw=.8);a.axhline(524.288,color="#dd6b20",ls=":",lw=.8);a.set_title(name);a.set_xlabel("Sequence position (kb)")
-        source=name if name in byid else "ALT-junction";span=target_span(row,byid[source])
+        source=name if name in byid else "ALT-junction";spec=byid[source];span=target_span(row,spec);ann=regulatory_spans(row,spec)
+        if ann["core"]:
+            lo,hi=ann["core"];lo/=1000;hi/=1000
+            a.axvspan(lo,hi,color="#3182ce",alpha=.18);a.axhspan(lo,hi,color="#3182ce",alpha=.18)
+        if ann["tss"] is not None:
+            t=ann["tss"]/1000;a.axvline(t,color="white",ls="--",lw=1);a.axhline(t,color="white",ls="--",lw=1)
         if span:
-            mid=sum(span)/2000;a.axvline(mid,color="#38a169",ls="--",lw=1);a.axhline(mid,color="#38a169",ls="--",lw=1);a.text(mid,end*.98,row["target_gene"],color="#68d391",ha="center",va="top",fontweight="bold")
-    axes[-1].axis("off");axes[0].set_ylabel("Sequence position (kb)");fig.suptitle(f"{row['case_id']} {row['case_name']} - contact maps; green = target, orange = breakpoint/junction")
+            mid=sum(span)/2000;arrow="→" if ann["strand"]=="+" else "←";a.text(mid,end*.98,f"{row['target_gene']} ({ann['strand']}) {arrow}",color="#68d391",ha="center",va="top",fontweight="bold")
+    axes[-1].axis("off");axes[0].set_ylabel("Sequence position (kb)");fig.suptitle(f"{row['case_id']} {row['case_name']} - contact maps; blue=promoter, white dashed=TSS, orange=junction")
     fig.savefig(outdir/"CONTACT_MAPS_left_right_alt.png",dpi=180);plt.close(fig);return True
 
 def main():

@@ -2,8 +2,8 @@ modality	status	track_index	score	selection_reason	track_metadata
 ATAC	plotted	0	210	ontology=CL:0000895,keyword=thymus	name=CL:0000895 ATAC-seq | strand=. | Assay title=ATAC-seq | ontology_curie=CL:0000895 | biosample_name=naive thymus-derived CD4-positive, alpha-beta T cell | biosample_type=primary_cell | biosample_life_stage=adult | data_source=encode | endedness=paired | genetically_modified=False | nonzero_mean=1.0227291584014893
 DNase	plotted	1	240	ontology=UBERON:0002370,keyword=thymus	name=UBERON:0002370 DNase-seq | strand=. | Assay title=DNase-seq | ontology_curie=UBERON:0002370 | biosample_name=thymus | biosample_type=tissue | biosample_life_stage=embryonic | data_source=encode | endedness=single | genetically_modified=False | nonzero_mean=0.23071163892745972
 H3K27ac	plotted	4	240	ontology=UBERON:0002370,keyword=thymus	name=UBERON:0002370 Histone ChIP-seq H3K27ac | strand=. | Assay title=Histone ChIP-seq | ontology_curie=UBERON:0002370 | biosample_name=thymus | biosample_type=tissue | biosample_life_stage=embryonic | histone_mark=H3K27ac | data_source=encode | endedness=single | genetically_modified=False | nonzero_mean=0.9632824063301086
-CTCF	unavailable
+CTCF	unavailable				
 CAGE	plotted	4	305	ontology=EFO:0002796,keyword=jurkat,target_strand=-	name=hCAGE EFO:0002796 | strand=- | Assay title=hCAGE | ontology_curie=EFO:0002796 | biosample_name=Jurkat | biosample_type=cell_line | data_source=fantom | nonzero_mean=64.35321807861328
-PRO-cap	unavailable
+PRO-cap	unavailable				
 RNA-seq	plotted	3	265	ontology=UBERON:0002370,keyword=thymus,target_strand=-	name=UBERON:0002370 polyA plus RNA-seq | strand=- | Assay title=polyA plus RNA-seq | ontology_curie=UBERON:0002370 | biosample_name=thymus | biosample_type=tissue | biosample_life_stage=embryonic | data_source=encode | endedness=paired | genetically_modified=False | nonzero_mean=0.13122648000717163
 CONTACT_MAPS	plotted	0	0	first available matching modality	name=4dn:4DNFI9GMP2J8 | strand=. | Assay title=Micro-C | ontology_curie=EFO:0003042 | biosample_name=H1-hESC | biosample_type=cell_line | data_source=4dnucleome

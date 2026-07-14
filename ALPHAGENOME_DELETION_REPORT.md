@@ -15,21 +15,70 @@ chosen before inspecting the effect, using ontology match, tissue relevance,
 correct marker, and target-gene strand. Contact-map tracks are often generic
 proxies and must be interpreted cautiously.
 
+## How to read the results
+
+The main comparison is the predicted signal for the deletion allele (`ALT`)
+relative to the reference allele (`REF`). Only two rules are needed to read the
+summary table:
+
+1. The sign of the log2 fold change must agree with the paper: positive means
+   an increase and negative means a decrease.
+2. `|log2FC| >= 0.25` is the effect-size threshold used in this report. A case
+   is marked **Yes** only when at least two primary expression comparisons,
+   such as RNA-seq and CAGE, both match the expected direction and reach this
+   threshold.
+
+ATAC, DNase, H3K27ac, CTCF, splicing, and contact maps are shown as additional
+mechanistic information. No pass/fail threshold is assigned to these outputs.
+
 ## All-case summary
 
-| Size | Case | Expected mechanism and direction | Main observation | Conclusion |
-|---|---|---|---|---|
-| >1 Mb | FGF9 | Enhancer hijacking; FGF9 increases | RNA +1.375 and CAGE +0.961 log2; regulatory/contact context changes | Strong expression support; partial mechanistic support |
-| >1 Mb | EPHA4–PAX3 | TAD-boundary loss and enhancer hijacking; PAX3 increases | RNA +0.093 and CAGE +0.071 log2; contact remodeling; no clear H3K27ac gain | Weak/partial support |
-| >1 Mb | SK-N-MC–MYC | Neo-loop/enhancer hijacking; MYC increases | RNA rises slightly, CAGE is unchanged/slightly lower; structural tracks change | Mixed/weak support |
-| >1 Mb | MNX1 AML-U4366 | Enhancer hijacking; MNX1 increases | New RNA/CAGE signal at MNX1 with chromatin/contact remodeling | Moderate-to-strong support |
-| >1 Mb | RAG2–LMO2 TA01 | Enhancer hijacking; LMO2 increases | No convincing LMO2 RNA/CAGE increase despite structural changes | Not convincingly detected |
-| <1 Mb | LMNB1 upstream | Enhancer adoption; LMNB1 increases | RNA +0.046 and CAGE +0.239 log2; strong contact remodeling | Weak/partial support |
-| <1 Mb | PAX6 downstream | Enhancer loss; PAX6 decreases | RNA and CAGE increase slightly, opposite to expectation | Not detected |
-| <1 Mb | FOXF1 enhancer | Enhancer loss; FOXF1 decreases | RNA/CAGE increase slightly; chromatin evidence is mixed | Not detected |
-| <1 Mb | DYNC1I1–DLX5/6 | Enhancer loss; DLX5 and DLX6 decrease | DLX5 RNA −0.330/CAGE −0.267; DLX6 changes are small | Strong for DLX5, weak for DLX6 |
-| <1 Mb | STIL–TAL1 | STIL promoter adoption/fusion; TAL1 increases | TAL1 RNA +2.46–2.62 and splice-junction signal +1.48 log2 | Strongly detected |
-| <1 Mb | FOXL2 upstream | Enhancer loss; FOXL2 decreases | All signs are negative, but magnitudes are near zero | Directionally concordant, not convincing |
+| Size | Case and source | Paper expectation | RNA-seq log2FC | CAGE / splicing log2FC | Expression threshold met? | Additional outputs shown | Main model limitation |
+|---|---|---|---:|---:|---|---|---|
+| >1 Mb | FGF9 (this study) | FGF9 ↑ | +1.375 | CAGE +0.961 | **Yes** | H3K27ac, contact map | Skeletal-muscle RNA and H1-hESC contact tracks are proxies |
+| >1 Mb | [EPHA4–PAX3; Lupiáñez et al., 2015](https://doi.org/10.1016/j.cell.2015.04.004) | PAX3 ↑ | +0.093 | CAGE +0.071 | No | H3K27ac, contact map | Available tracks do not exactly match embryonic limb bud |
+| >1 Mb | [SK-N-MC–MYC; Wang et al., 2021](https://doi.org/10.1038/s41592-021-01164-w) | MYC ↑ | ALT > REF | CAGE ALT ≤ REF | No | DNase, CTCF, contact map | Neural-crest and brain tracks are SK-N-MC proxies |
+| >1 Mb | [MNX1 AML-U4366; Sollier et al., 2025](https://doi.org/10.1158/2643-3230.BCD-24-0278) | MNX1 ↑ | Signal present in ALT | Signal present in ALT | Not comparable | DNase, H3K27ac, contact map | A 64-Mb deletion is represented by a local synthetic junction |
+| >1 Mb | [RAG2–LMO2; bioRxiv, 2025](https://doi.org/10.1101/2025.03.15.643352) | LMO2 ↑ | Expected increase absent | Expected increase absent | No | ATAC, DNase, H3K27ac, contact map | Proxy tissues; breakpoints estimated at Hi-C resolution |
+| <1 Mb | [LMNB1; Giorgio et al., 2015](https://doi.org/10.1093/hmg/ddu730) | LMNB1 ↑ | +0.046 | CAGE +0.239 | No | DNase, CTCF, contact map | Brain tracks used |
+| <1 Mb | [PAX6; Li et al., 2023](https://doi.org/10.1186/s12886-023-03147-1) | PAX6 ↓ | +0.041 (opposite) | CAGE +0.087 (opposite) | No | DNase, CTCF, contact map | Eye/brain proxy tracks |
+| <1 Mb | [FOXF1; Szafranski et al., 2016](https://doi.org/10.1186/s13148-016-0278-2) | FOXF1 ↓ | ALT > REF (opposite) | ALT > REF (opposite) | No | ATAC, DNase, H3K27ac, contact map | Lung tracks used |
+| <1 Mb | [DYNC1I1–DLX5; Tayebi et al., 2014](https://doi.org/10.1136/jmedgenet-2013-102142) | DLX5 ↓ | −0.330 | CAGE −0.267 | **Yes** | H3K27ac, CTCF, contact map | Available tracks are proxies for developing limb |
+| <1 Mb | [DYNC1I1–DLX6; Tayebi et al., 2014](https://doi.org/10.1136/jmedgenet-2013-102142) | DLX6 ↓ | −0.020 | CAGE −0.075 | No | H3K27ac, CTCF, contact map | Available tracks are proxies for developing limb |
+| <1 Mb | [STIL–TAL1; Bash et al., 1993](https://pubmed.ncbi.nlm.nih.gov/8255100/) | TAL1 ↑ | +2.46 to +2.62 | Splice junction +1.48 | **Yes** | DNase, H3K27ac, contact map | Synthetic allele; the original TAL1 TSS is deleted in ALT |
+| <1 Mb | [FOXL2; D'haene et al., 2009](https://doi.org/10.1371/journal.pgen.1000522) | FOXL2 ↓ | −0.004 to −0.010 | CAGE −0.003 | No | ATAC, DNase, H3K27ac, CTCF, contact map | Ovary/gonad tracks used |
+
+### Source papers
+
+The FGF9 case is from this study and therefore has no external source paper.
+The remaining benchmark cases are supported by the following primary sources:
+
+1. Lupiáñez DG et al. *Disruptions of topological chromatin domains cause
+   pathogenic rewiring of gene-enhancer interactions.* Cell (2015).
+   DOI: [10.1016/j.cell.2015.04.004](https://doi.org/10.1016/j.cell.2015.04.004).
+2. Wang X et al. *Genome-wide detection of enhancer-hijacking events from
+   chromatin interaction data in rearranged genomes.* Nature Methods (2021).
+   DOI: [10.1038/s41592-021-01164-w](https://doi.org/10.1038/s41592-021-01164-w).
+3. Sollier E et al. *Enhancer Hijacking Discovery in Acute Myeloid Leukemia by
+   Pyjacker Identifies MNX1 Activation via Deletion 7q.* Blood Cancer Discovery
+   (2025). DOI: [10.1158/2643-3230.BCD-24-0278](https://doi.org/10.1158/2643-3230.BCD-24-0278).
+4. *Hi-C for genome-wide detection of enhancer-hijacking rearrangements in
+   routine lymphoid cancer biopsies.* bioRxiv (2025), preprint.
+   DOI: [10.1101/2025.03.15.643352](https://doi.org/10.1101/2025.03.15.643352).
+5. Giorgio E et al. *A large genomic deletion leads to enhancer adoption by the
+   lamin B1 gene: a second path to autosomal dominant adult-onset demyelinating
+   leukodystrophy (ADLD).* Human Molecular Genetics (2015).
+   DOI: [10.1093/hmg/ddu730](https://doi.org/10.1093/hmg/ddu730).
+6. Li et al. BMC Ophthalmology (2023).
+   DOI: [10.1186/s12886-023-03147-1](https://doi.org/10.1186/s12886-023-03147-1).
+7. Szafranski P et al. Clinical Epigenetics (2016).
+   DOI: [10.1186/s13148-016-0278-2](https://doi.org/10.1186/s13148-016-0278-2).
+8. Tayebi N et al. Journal of Medical Genetics (2014).
+   DOI: [10.1136/jmedgenet-2013-102142](https://doi.org/10.1136/jmedgenet-2013-102142).
+9. Bash RO et al. Blood (1993). PMID:
+   [8255100](https://pubmed.ncbi.nlm.nih.gov/8255100/).
+10. D'haene B et al. PLoS Genetics (2009).
+    DOI: [10.1371/journal.pgen.1000522](https://doi.org/10.1371/journal.pgen.1000522).
 
 ---
 
@@ -42,10 +91,9 @@ evidence that the new regulatory/contact environment is altered.
 **Observed.** Skeletal-muscle RNA-seq increases by 1.375 log2 and CAGE by 0.961
 log2. H3K27ac and contact maps change around the reconstructed junction.
 
-**Judgement.** Strong support for target-gene activation and partial support for
-the enhancer-hijacking mechanism. Expression evidence is large and concordant,
-but skeletal muscle and H1-hESC contact tracks are proxies for the disease
-context.
+**Evidence summary.** RNA-seq and CAGE both increase beyond 0.25 log2, while
+H3K27ac and contact tracks also change. Skeletal muscle and H1-hESC contact
+tracks are proxies for the disease context.
 
 ### Expression
 
@@ -66,13 +114,12 @@ context.
 **Expected.** Loss of the EPHA4/PAX3 domain boundary allows EPHA4-domain
 enhancers to contact and activate PAX3.
 
-**Observed.** PAX3 RNA-seq and CAGE increase only slightly (+0.093 and +0.071
-log2). The contact map is clearly remodeled, while H3K27ac does not show a clear
-new increase at PAX3.
+**Observed.** PAX3 RNA-seq and CAGE change by +0.093 and +0.071 log2. Neither
+reaches the 0.25 threshold. H3K27ac and contact maps are shown below without a
+pass/fail threshold.
 
-**Judgement.** Weak/partial support. Expression modalities agree with the paper
-direction but the effect is small, and the enhancer-activity evidence is weaker
-than the structural evidence.
+**Evidence summary.** Both expression modalities agree with the paper direction
+but remain below 0.25 log2.
 
 ### Expression
 
@@ -93,13 +140,12 @@ than the structural evidence.
 **Expected.** The deletion forms a neo-loop that hijacks distal regulatory
 activity and increases MYC in the SK-N-MC neuroepithelioma context.
 
-**Observed.** Neural-crest RNA-seq near MYC increases slightly, but brain CAGE is
-unchanged or slightly lower. DNase, CTCF, and contact maps show structural or
-regulatory remodeling.
+**Observed.** Neural-crest RNA-seq is higher in ALT than REF, whereas brain CAGE
+is unchanged or lower. DNase, CTCF, and contact maps are shown below as
+mechanistic outputs without assigned thresholds.
 
-**Judgement.** Mixed/weak support. MYC activation is not concordant across the
-two primary expression modalities, so chromatin/contact changes alone are not
-sufficient to call successful hijacking.
+**Evidence summary.** The two primary expression modalities are discordant:
+RNA-seq is higher in ALT than REF, whereas CAGE is unchanged or lower.
 
 ### Expression
 
@@ -122,14 +168,13 @@ sufficient to call successful hijacking.
 **Expected.** The 7q deletion brings an active myeloid enhancer domain into the
 MNX1 neighborhood, activating MNX1 in AML-U4366.
 
-**Observed.** ALT shows new RNA and especially CAGE signal at MNX1 relative to
-the homologous REF-right input. DNase, H3K27ac, and contact context are also
-remodeled.
+**Observed.** ALT contains RNA and CAGE signal at MNX1 relative to the homologous
+REF-right input. DNase, H3K27ac, and contact maps are shown below without
+assigned thresholds.
 
-**Judgement.** Moderate-to-strong support. Target-gene transcription and
-mechanistic tracks agree, but confidence is reduced because the available
-myeloid tracks are proxies and a 64-Mb deletion is represented only by its local
-synthetic junction.
+**Evidence summary.** ALT has new RNA/CAGE signal at MNX1 and the mechanistic
+tracks change in the same comparison. The available myeloid tracks are proxies,
+and a 64-Mb deletion is represented only by its local synthetic junction.
 
 ### Expression
 
@@ -152,12 +197,12 @@ synthetic junction.
 **Expected.** The T-ALL deletion hijacks RAG-region regulatory activity and
 activates LMO2.
 
-**Observed.** Thymus RNA-seq and Jurkat CAGE do not show a convincing ALT
-increase at LMO2. ATAC, DNase, H3K27ac, and contact maps do change.
+**Observed.** Thymus RNA-seq and Jurkat CAGE do not show the expected ALT
+increase at LMO2. ATAC, DNase, H3K27ac, and contact maps are shown below without
+assigned thresholds.
 
-**Judgement.** Not convincingly detected. The required endpoint is LMO2
-activation; without it, changes in mechanistic tracks cannot establish
-enhancer hijacking.
+**Evidence summary.** LMO2 RNA-seq and CAGE do not show the expected activation,
+although the mechanistic tracks change.
 
 ### Expression
 
@@ -181,13 +226,12 @@ enhancer hijacking.
 
 **Expected.** Boundary deletion permits enhancer adoption and increases LMNB1.
 
-**Observed.** Brain RNA-seq increases by 0.046 log2 and CAGE by 0.239 log2.
-DNase and CTCF increase slightly, while contact architecture is strongly
-remodeled.
+**Observed.** Brain RNA-seq changes by +0.046 log2 and CAGE by +0.239 log2.
+DNase changes by +0.079 log2 and CTCF by +0.023 log2 in the TSS-centered summary.
+The contact map is shown without an assigned threshold.
 
-**Judgement.** Weak/partial support. Both expression modalities have the
-expected sign, but neither reaches the predefined 0.25-log2 threshold. The
-contact result is supportive rather than decisive.
+**Evidence summary.** Both expression modalities have the expected sign, but
+neither reaches the predefined 0.25-log2 threshold.
 
 ### Expression: average and selected
 
@@ -210,12 +254,12 @@ contact result is supportive rather than decisive.
 **Expected.** Removal of downstream eye enhancers reduces PAX6. This is an
 enhancer-loss case, not enhancer hijacking.
 
-**Observed.** Brain RNA-seq and CAGE increase slightly (+0.041 and +0.087 log2),
-opposite to expectation. Eye/brain DNase and CTCF also rise slightly, while the
-contact map changes.
+**Observed.** Brain RNA-seq and CAGE change by +0.041 and +0.087 log2, opposite
+to expectation. DNase, CTCF, and contact maps are shown below without assigned
+thresholds.
 
-**Judgement.** Not detected. Both primary expression modalities move in the
-wrong direction, so structural changes cannot rescue the interpretation.
+**Evidence summary.** Both primary expression modalities move opposite to the
+paper expectation, while the contact map changes.
 
 ### Expression: average and selected
 
@@ -238,12 +282,13 @@ wrong direction, so structural changes cannot rescue the interpretation.
 **Expected.** Deletion of the lung enhancer reduces FOXF1. This is enhancer
 loss rather than hijacking.
 
-**Observed.** Lung RNA-seq and CAGE increase slightly instead of decreasing.
-ATAC and DNase fall minimally, whereas H3K27ac rises minimally; contact change
-is small.
+**Observed.** Lung RNA-seq and CAGE are higher in ALT than REF, opposite to the
+expected direction. ATAC, DNase, H3K27ac, and contact maps are shown below
+without assigned thresholds.
 
-**Judgement.** Not detected. The target-gene endpoint is opposite to the paper,
-and chromatin modalities do not converge on enhancer loss.
+**Evidence summary.** The target-gene expression changes opposite to the paper
+expectation, and the chromatin modalities do not move consistently in one
+direction.
 
 ### Expression: average and selected
 
@@ -268,13 +313,13 @@ and chromatin modalities do not converge on enhancer loss.
 **Expected.** Deletion of DYNC1I1 exonic limb enhancers reduces both DLX5 and
 DLX6. This is enhancer loss.
 
-**Observed.** DLX5 RNA-seq decreases by 0.330 log2 and CAGE by 0.267 log2, with
-lower H3K27ac and CTCF. DLX6 RNA-seq and CAGE decrease only slightly (−0.020 and
-−0.075 log2). Contact architecture changes for both targets.
+**Observed.** DLX5 RNA-seq changes by −0.330 log2 and CAGE by −0.267 log2.
+DLX6 RNA-seq and CAGE change by −0.020 and −0.075 log2. H3K27ac, CTCF, and
+contact maps are shown below without assigned thresholds.
 
-**Judgement.** Strong detection for DLX5 and weak detection for DLX6. DLX5
-crosses the expression threshold in both modalities and has matching chromatin
-evidence; DLX6 agrees only in sign.
+**Evidence summary.** DLX5 crosses the 0.25-log2 expression threshold in both
+modalities and H3K27ac/CTCF are lower. DLX6 RNA-seq and CAGE have the expected
+sign but remain below the threshold.
 
 ### DLX5 expression: average and selected
 
@@ -308,16 +353,15 @@ evidence; DLX6 agrees only in sign.
 
 ## 10. STIL–TAL1 deletion (<1 Mb)
 
-**Expected.** The deletion creates STIL promoter adoption/fusion and strongly
-activates TAL1 in T-ALL.
+**Expected.** The deletion creates STIL promoter adoption/fusion and activates
+TAL1 in T-ALL.
 
 **Observed.** Thymus TAL1 RNA-seq increases by 2.46–2.62 log2. A
 TAL1-overlapping splice-junction endpoint increases by 1.48 log2. DNase,
 H3K27ac, and contact context also change.
 
-**Judgement.** Strongly detected and the clearest promoter-adoption positive
-case. Large TAL1 activation plus a concordant fusion/splicing endpoint is direct
-evidence and does not depend only on contact structure.
+**Evidence summary.** TAL1 RNA-seq and the splice-junction endpoint both increase
+well beyond 0.25 log2. DNase, H3K27ac, and contact context also change.
 
 ### Expression: average and selected
 
@@ -343,13 +387,12 @@ The splice-junction effect is reported numerically in
 **Expected.** Loss of upstream cis-regulatory elements reduces FOXL2 in an
 ovary/gonadal context.
 
-**Observed.** Ovary RNA-seq decreases by only 0.004–0.010 log2 and gonad CAGE by
-0.003 log2. ATAC, DNase, H3K27ac, and CTCF decrease minimally; the contact map is
-nearly unchanged.
+**Observed.** Ovary RNA-seq changes by −0.004 to −0.010 log2 and gonad CAGE by
+−0.003 log2. ATAC, DNase, H3K27ac, CTCF, and contact maps are shown below
+without assigned thresholds.
 
-**Judgement.** Directionally concordant but not convincing. The modalities
-agree in sign, but all magnitudes are near zero and there is no meaningful
-structural change.
+**Evidence summary.** The expression modalities agree with the expected
+direction, but none reaches the 0.25-log2 threshold.
 
 ### Expression: average and selected
 
@@ -371,13 +414,15 @@ structural change.
 
 ---
 
-## Overall conclusion
+## Overall evidence pattern
 
-AlphaGenome most clearly recapitulates FGF9 enhancer hijacking, MNX1 enhancer
-hijacking, and STIL–TAL1 promoter adoption. LMNB1 and PAX3 show weaker
-directionally concordant expression effects. MYC is mixed, LMO2 is not
-convincingly activated, and the enhancer-loss cases vary from strong detection
-for DLX5 to failure for PAX6 and FOXF1. These results support using target-gene
-expression as the primary endpoint and chromatin/contact modalities as
-mechanistic corroboration, especially when synthetic-junction modeling or proxy
-tissues are unavoidable.
+FGF9, DLX5, and STIL–TAL1 each have at least two primary expression comparisons
+in the paper-expected direction with `|log2FC| >= 0.25`. PAX3, LMNB1, DLX6, and
+FOXL2 move in the expected direction but remain below that threshold. MYC has
+discordant RNA-seq and CAGE directions. LMO2 lacks the expected expression
+increase, and PAX6 and FOXF1 expression moves opposite to the paper expectation.
+MNX1 develops new ALT RNA/CAGE signal, but its large synthetic-junction design
+is not directly comparable to the matched REF/ALT aggregation used for the
+smaller deletions. Chromatin and contact results are reported as mechanistic
+observations and are not used by themselves to determine whether the expression
+threshold is met.

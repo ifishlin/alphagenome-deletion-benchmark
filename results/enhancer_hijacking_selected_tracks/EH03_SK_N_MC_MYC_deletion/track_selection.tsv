@@ -1,9 +1,9 @@
 modality	status	track_index	score	selection_reason	track_metadata
-ATAC	unavailable
+ATAC	unavailable				
 DNase	plotted	0	280	ontology=CL:0011012,keyword=neural crest	name=CL:0011012 DNase-seq | strand=. | Assay title=DNase-seq | ontology_curie=CL:0011012 | biosample_name=neural crest cell | biosample_type=in_vitro_differentiated_cells | biosample_life_stage=embryonic | data_source=encode | endedness=paired | genetically_modified=False | nonzero_mean=0.8980225324630737
-H3K27ac	unavailable
+H3K27ac	unavailable				
 CTCF	plotted	0	280	ontology=CL:0011012,keyword=neural crest	name=CL:0011012 TF ChIP-seq CTCF | strand=. | Assay title=TF ChIP-seq | ontology_curie=CL:0011012 | biosample_name=neural crest cell | biosample_type=in_vitro_differentiated_cells | biosample_life_stage=embryonic | transcription_factor=CTCF | data_source=encode | endedness=single | genetically_modified=False | nonzero_mean=0.81313556432724
 CAGE	plotted	0	265	ontology=UBERON:0000955,keyword=brain,target_strand=+	name=hCAGE UBERON:0000955 | strand=+ | Assay title=hCAGE | ontology_curie=UBERON:0000955 | biosample_name=brain | biosample_type=tissue | data_source=fantom | nonzero_mean=28.4322452545166
-PRO-cap	unavailable
+PRO-cap	unavailable				
 RNA-seq	plotted	0	305	ontology=CL:0011012,keyword=neural crest,target_strand=+	name=CL:0011012 total RNA-seq | strand=+ | Assay title=total RNA-seq | ontology_curie=CL:0011012 | biosample_name=neural crest cell | biosample_type=in_vitro_differentiated_cells | biosample_life_stage=embryonic | data_source=encode | endedness=single | genetically_modified=False | nonzero_mean=0.13397547602653503
 CONTACT_MAPS	plotted	0	0	first available matching modality	name=4dn:4DNFI9GMP2J8 | strand=. | Assay title=Micro-C | ontology_curie=EFO:0003042 | biosample_name=H1-hESC | biosample_type=cell_line | data_source=4dnucleome

@@ -2,7 +2,7 @@
 """Select and plot one most relevant AlphaGenome track per modality for EH01-EH05."""
 from pathlib import Path
 from types import SimpleNamespace
-import csv, json, os, re, sys
+import argparse, csv, json, os, re, sys
 import numpy as np
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -49,9 +49,14 @@ def signal(data,selection):
     return y,int(data.resolution),1
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--case",action="append",dest="cases",help="Only run a case ID, e.g. EH01")
+    args=parser.parse_args()
     key=os.environ.get(API_KEY_ENV)
     if not key:raise SystemExit(f"Missing {API_KEY_ENV}")
-    rows=list(csv.DictReader(INPUT.open(),delimiter="\t"));fai=read_fai(Path(str(base.FASTA)+".fai"));_,dc=import_alphagenome();model=dc.create(key)
+    rows=list(csv.DictReader(INPUT.open(),delimiter="\t"))
+    if args.cases:rows=[r for r in rows if r["case_id"] in set(args.cases)]
+    fai=read_fai(Path(str(base.FASTA)+".fai"));_,dc=import_alphagenome();model=dc.create(key)
     for row in rows:
         cid=row["case_id"];specs=[base.spec(row,x) for x in ["REF-left","REF-right","ALT-junction"]];seq={s["id"]:build_input(s,base.FASTA,fai) for s in specs};outdir=OUTROOT/f"{cid}_{row['case_name']}";outdir.mkdir(parents=True,exist_ok=True);terms=DETAIL[cid]["ontology"]
         req=[getattr(dc.OutputType,m) for m in base.MODS];pred={}
