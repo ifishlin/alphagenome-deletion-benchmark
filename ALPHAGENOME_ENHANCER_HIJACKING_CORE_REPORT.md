@@ -49,13 +49,13 @@ tissue-specific validation.
 
 ## Core comparison
 
-| Case | Expected target effect | RNA-seq gene body, log2 ALT/REF | H3K27ac, log2 ALT/REF (promoter; junction proxy) | Promoter-junction contact, ALT-REF | Core interpretation |
+| Case | Expected target effect | RNA-seq gene body, log2 ALT/REF | H3K27ac (promoter log2 ALT/REF; ALT donor absolute mean) | Strongest ALT promoter-donor-bin contact (bin from junction) | Core interpretation |
 |---|---|---|---|---|---|
-| FGF9 | FGF9 increase | **+1.375** | **+1.027; -0.213** | -0.0843 | Strong RNA/promoter activation, but donor H3K27ac and the selected contact summary do not increase |
-| EPHA4-PAX3 | PAX3 increase | **+0.093** | **+0.069; +0.018** | -0.3098 | Weak RNA/promoter/donor changes and decreased contact; not convincing in the core metrics |
-| SK-N-MC-MYC | MYC increase | **+0.225** | **NA** | -0.2504 | Weak RNA increase; enhancer activity cannot be evaluated with H3K27ac |
-| MNX1 AML-U4366 | MNX1 increase | **+7.184** | **+2.278; -1.158** | -0.0283 | Strong RNA/promoter activation, but donor H3K27ac decreases and contact is nearly unchanged |
-| RAG2-LMO2 TA01 | LMO2 increase | **-0.070** | **-0.059; -1.140** | +0.3109 | Increased contact without LMO2 RNA, promoter activation, or maintained donor H3K27ac; not convincingly detected |
+| FGF9 | FGF9 increase | **+1.375** | **+1.027; 93.138** | **0.965**, +400 to +450 kb | RNA/promoter activation plus a positive distal donor-bin contact; candidate support |
+| EPHA4-PAX3 | PAX3 increase | **+0.093** | **+0.069; 37.285** | **1.164**, -400 to -350 kb | Strong donor-bin contact but only weak target activation |
+| SK-N-MC-MYC | MYC increase | **+0.225** | **NA** | **1.733**, +150 to +200 kb | Positive donor-bin contact and weak RNA increase; enhancer activity remains unavailable |
+| MNX1 AML-U4366 | MNX1 increase | **+7.184** | **+2.278; 327.286** | **0.909**, -200 to -150 kb | Strong RNA/promoter activation plus a positive donor-bin contact |
+| RAG2-LMO2 TA01 | LMO2 increase | **-0.070** | **-0.059; 198.462** | **-0.281**, 0 to +50 kb | Donor acetylation is present, but no positive target-bin contact or target activation |
 
 ### How to interpret the numbers
 
@@ -68,28 +68,22 @@ tissue-specific validation.
   the breakpoint side that contains the target gene. The `donor-containing
   REF` is the reference input from the other breakpoint side; it contains the
   DNA that becomes joined next to the target gene in ALT.
-- **H3K27ac:** two `log2(ALT/REF)` values are shown as
-  `target promoter; donor-side junction proxy`. The target-promoter value
+- **H3K27ac:** the two values have different definitions. The target-promoter
+  value is `log2(ALT/REF)` and
   compares H3K27ac at the same target TSS +/-2 kb in ALT and the
-  target-containing REF. The donor value compares the same 50-kb donor DNA
-  segment in ALT and the donor-containing REF. This segment is the first 50 kb
-  of donor sequence immediately next to the junction; position 0 is the joined
-  breakpoint in ALT. Positive promoter signal supports target-promoter
-  activation. For the donor segment, a positive value means increased H3K27ac
-  after rearrangement and a negative value means decreased H3K27ac. Enhancer
-  hijacking does not require an increase if the donor enhancer was already
-  active, and this 50-kb segment is only a proxy unless the exact enhancer is
-  known. FGF9 `+1.027; -0.213` means approximately 2.0-fold promoter increase
-  and 0.86-fold donor-side signal.
-- **Promoter-to-donor contact:** mean signed contact-map score between target
-  TSS +/-10 kb and the same case-specific donor-side 50-kb interval defined
-  above. Because target and donor are not together in either REF 1-Mb input,
-  ALT is compared with the position-matched local window in the target-containing
-  REF, not with the same target-donor pair. The reported value is `ALT - REF`:
-  positive means stronger than this local baseline, zero means unchanged, and
-  negative means weaker. It is not a log2 fold change or a direct pre/post
-  measurement of the identical pair. FGF9 `-0.0843` indicates weaker predicted
-  contact than this baseline.
+  target-containing REF. The donor value is the **absolute ALT mean**, without
+  division by REF, in the same 50-kb donor bin selected by maximum target
+  contact. It asks whether that candidate region is acetylated after
+  rearrangement, not whether acetylation increased. There is no universal
+  high/low cutoff across different tracks, so it should be interpreted with the
+  plotted track distribution.
+- **Promoter-to-donor contact:** the complete donor half of the 1-Mb ALT input
+  is divided into consecutive 50-kb bins. For each bin, the mean signed contact
+  with the target TSS +/-10 kb is calculated; the table reports the highest ALT
+  value and that bin's distance from the junction. Positive is more supportive
+  than negative, but selecting the maximum is exploratory and must be combined
+  with H3K27ac and RNA. A position-matched REF score and ALT-REF delta are kept
+  in the TSV as supplementary context, not as the core contact metric.
 - For an activation-type enhancer-hijacking case, positive RNA, positive
   promoter/enhancer activity, and positive contact change provide the most
   coherent support. A larger number is not automatically "better" in general;
@@ -97,14 +91,15 @@ tissue-specific validation.
 
 Complete REF, ALT, delta, log2-ratio, bin-count, and track metadata are in
 [`core_modality_quantification.tsv`](results/enhancer_hijacking_selected_tracks/core_modality_quantification.tsv).
+All tested donor bins are in
+[`donor_bin_contact_scan.tsv`](results/enhancer_hijacking_selected_tracks/donor_bin_contact_scan.tsv).
 
 ## 1. FGF9 deletion
 
 The deletion is expected to bring right-flank regulatory elements near FGF9.
 RNA-seq increases by +1.375 log2. H3K27ac increases by +1.027 log2 at the
-promoter and changes by -0.213 log2 in the right-side donor proxy
-(`0 to +50 kb`, compared with REF-right), while
-the promoter-to-donor contact summary changes by -0.0843.
+promoter. In the +400 to +450 kb donor bin, absolute ALT H3K27ac is 93.138
+and the promoter-to-bin contact is 0.965.
 
 ![FGF9 RNA-seq](results/enhancer_hijacking_selected_tracks/EH01_FGF9_deletion/RNA-seq_left_right_alt.png)
 
@@ -116,10 +111,9 @@ the promoter-to-donor contact summary changes by -0.0843.
 
 The deletion is expected to let EPHA4-domain enhancers contact and activate
 PAX3. PAX3 RNA-seq increases by only +0.093 log2. H3K27ac changes by +0.069
-log2 at the promoter and +0.018 log2 in the left-side donor proxy
-(`-50 to 0 kb`, compared with REF-left); the promoter-to-donor contact summary
-changes by -0.3098.
-These core metrics do not show convincing activation.
+log2 at the promoter. In the -400 to -350 kb donor bin, absolute ALT H3K27ac
+is 37.285 and the promoter-to-bin contact is 1.164, but target activation
+remains weak.
 
 ![PAX3 RNA-seq](results/enhancer_hijacking_selected_tracks/EH02_EPHA4_PAX3_boundary_deletion/RNA-seq_left_right_alt.png)
 
@@ -130,8 +124,8 @@ These core metrics do not show convincing activation.
 ## 3. SK-N-MC-MYC deletion
 
 The deletion is expected to create a neo-loop that activates MYC. RNA-seq
-increases by +0.225 log2 and the promoter-to-right-donor (`0 to +50 kb`)
-contact summary changes by -0.2504,
+increases by +0.225 log2 and the strongest promoter-to-right-donor-bin contact
+is 1.733 at +150 to +200 kb,
 but no matching H3K27ac track was selected. The missing H3K27ac result is `NA`,
 not evidence of absent enhancer activity. MYC lies approximately 137-145 kb to
 the left of the junction, so the right RNA-seq panel is expanded to +/-165 kb.
@@ -146,9 +140,8 @@ the left of the junction, so the right RNA-seq panel is expanded to +/-165 kb.
 
 The 7q deletion is expected to bring an active myeloid enhancer domain into the
 MNX1 neighborhood. RNA-seq increases by +7.184 log2; H3K27ac increases by
-+2.278 log2 at the promoter and changes by -1.158 log2 in the left-side donor
-proxy (`-50 to 0 kb`, compared with REF-left). The promoter-to-donor contact
-summary changes by -0.0283.
++2.278 log2 at the promoter. In the -200 to -150 kb donor bin, absolute ALT
+H3K27ac is 327.286 and the promoter-to-bin contact is 0.909.
 Interpretation remains limited by proxy tracks and representation of the 64-Mb
 deletion as a local junction.
 
@@ -162,9 +155,10 @@ deletion as a local junction.
 
 The deletion is expected to hijack RAG-region regulatory activity and activate
 LMO2. RNA-seq changes by -0.070 log2 and promoter H3K27ac by -0.059 log2, while
-right-side donor-proxy (`0 to +50 kb`, compared with REF-right) H3K27ac changes
-by -1.140 log2 and the promoter-to-donor contact summary by +0.3109. Contact
-change without target activation is insufficient to call enhancer hijacking.
+absolute ALT H3K27ac in the selected 0 to +50 kb donor bin is 198.462. Its
+promoter-to-bin contact is still negative (-0.281).
+Donor acetylation without target contact or activation is insufficient to call
+enhancer hijacking.
 LMO2 lies approximately 299-331 kb to the left of the junction, so the right
 RNA-seq panel is expanded to +/-351 kb.
 
@@ -176,9 +170,9 @@ RNA-seq panel is expanded to +/-351 kb.
 
 ## Conclusion
 
-FGF9 and MNX1 show concordant RNA and promoter H3K27ac increases, although
-neither has increased donor-side H3K27ac or an increased value in the selected
-promoter-to-donor contact summary.
-EPHA4-PAX3 is weak, SK-N-MC-MYC remains incomplete because H3K27ac is
-unavailable, and RAG2-LMO2 lacks target activation. Across all cases, the
-shared H1-hESC contact map is a major proxy limitation.
+FGF9 and MNX1 show concordant RNA/promoter H3K27ac increases and positive
+distal donor-bin contacts. EPHA4-PAX3 has a positive distal contact but weak
+target activation. SK-N-MC-MYC remains incomplete because H3K27ac is
+unavailable, and RAG2-LMO2 lacks target activation and a positive donor-bin
+contact. Across all cases, the shared H1-hESC contact map is a major proxy
+limitation.

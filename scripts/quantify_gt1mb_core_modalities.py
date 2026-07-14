@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Quantify RNA, H3K27ac, and promoter-to-junction contact for EH01-EH05."""
+"""Quantify RNA, H3K27ac, and promoter-to-donor-bin contact for EH01-EH05."""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ from run_alphagenome_benchmark import API_KEY_ENV, build_input, import_alphageno
 ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / "config/enhancer_hijacking_gt1mb_inputs.tsv"
 OUT = ROOT / "results/enhancer_hijacking_selected_tracks/core_modality_quantification.tsv"
+BIN_OUT = ROOT / "results/enhancer_hijacking_selected_tracks/donor_bin_contact_scan.tsv"
 REF_INPUT = {
     "EH01": "REF-left",
     "EH02": "REF-right",
@@ -42,6 +43,8 @@ DONOR_REF_INPUT = {
     "EH05": "REF-right",
 }
 PSEUDOCOUNT = 1e-6
+DONOR_BIN_SIZE = 50_000
+JUNCTION = 524_288
 
 
 def projected_interval(spec: dict, chrom: str, start: int, end: int) -> tuple[int, int] | None:
@@ -99,6 +102,38 @@ def add_comparison(rows: list[dict], case: dict, modality: str, metric: str,
     })
 
 
+def add_alt_absolute(rows: list[dict], case: dict, modality: str, metric: str,
+                     alt_value: float, n_alt: int, track: str,
+                     region_definition: str) -> None:
+    """Record an ALT absolute signal; REF is deliberately not the core metric."""
+    rows.append({
+        "case_id": case["case_id"],
+        "case": case["case_name"],
+        "target": case["target_gene"],
+        "modality": modality,
+        "metric": metric,
+        "region_definition": region_definition,
+        "ref_input": "",
+        "alt_input": "ALT-junction",
+        "ref_mean": "",
+        "alt_mean": alt_value,
+        "delta_mean": "",
+        "log2_ratio_mean": "",
+        "n_values_ref": "",
+        "n_values_alt": n_alt,
+        "track": track,
+    })
+
+
+def donor_bins(side: str) -> list[tuple[int, int]]:
+    """Return consecutive 50-kb bins spanning the complete donor half of ALT."""
+    if side == "right":
+        return [(lo, min(lo + DONOR_BIN_SIZE, 1_048_576))
+                for lo in range(JUNCTION, 1_048_576, DONOR_BIN_SIZE)]
+    edges = list(range(JUNCTION, 0, -DONOR_BIN_SIZE))
+    return [(max(0, hi - DONOR_BIN_SIZE), hi) for hi in edges]
+
+
 def main() -> None:
     key = os.environ.get(API_KEY_ENV)
     if not key:
@@ -108,6 +143,7 @@ def main() -> None:
     _, dc = import_alphagenome()
     model = dc.create(key)
     output_rows: list[dict] = []
+    bin_output_rows: list[dict] = []
 
     for case in cases:
         cid = case["case_id"]
@@ -151,9 +187,9 @@ def main() -> None:
 
         h3_ref = predictions[ref_name].get(dc.OutputType.CHIP_HISTONE)
         h3_selection = selected.choose(h3_ref, cid, "CHIP_HISTONE")
+        donor_h3_signal = None
+        donor_h3_resolution = None
         if h3_selection is not None:
-            donor_interval = ((524_288, 524_288 + 50_000) if DONOR_SIDE[cid] == "right"
-                              else (524_288 - 50_000, 524_288))
             promoter_values = {}
             for name in (ref_name, "ALT-junction"):
                 data = predictions[name].get(dc.OutputType.CHIP_HISTONE)
@@ -172,20 +208,8 @@ def main() -> None:
                 "mean selected-track H3K27ac at target TSS +/-2 kb; ALT compared with target-containing REF",
             )
 
-            donor_values = {}
-            for name in (donor_ref_name, "ALT-junction"):
-                data = predictions[name].get(dc.OutputType.CHIP_HISTONE)
-                signal, resolution, _ = selected.signal(data, h3_selection)
-                donor_values[name] = vector_mean(signal, resolution, donor_interval)
-            add_comparison(
-                output_rows, case, "H3K27ac",
-                f"donor_{DONOR_SIDE[cid]}_junction_0to50kb_mean", donor_ref_name,
-                donor_values[donor_ref_name][0], donor_values["ALT-junction"][0],
-                donor_values[donor_ref_name][1], donor_values["ALT-junction"][1],
-                h3_selection["metadata"],
-                f"mean selected-track H3K27ac for the same donor genomic flank in donor-containing REF and ALT; "
-                + ("junction 0 to +50 kb" if DONOR_SIDE[cid] == "right" else "junction -50 to 0 kb"),
-            )
+            donor_data = predictions["ALT-junction"].get(dc.OutputType.CHIP_HISTONE)
+            donor_h3_signal, donor_h3_resolution, _ = selected.signal(donor_data, h3_selection)
 
         contacts = {}
         contact_selection = None
@@ -201,28 +225,62 @@ def main() -> None:
                 matrix = np.nanmean(matrix, axis=-1)
             contacts[name] = (matrix, int(result.resolution))
 
-        contact_values = {}
-        donor_interval = ((524_288, 524_288 + 50_000) if DONOR_SIDE[cid] == "right"
-                          else (524_288 - 50_000, 524_288))
-        for name in (ref_name, "ALT-junction"):
-            detail = selected.DETAIL[cid]
-            tss_genomic = detail["gene_span"][0] if detail["strand"] == "+" else detail["gene_span"][1] - 1
-            tss = base.project(specs[name], case["chrom"], tss_genomic)
-            matrix, resolution = contacts[name]
-            contact_values[name] = matrix_rect_mean(
-                matrix, resolution,
-                (tss - 10_000, tss + 10_001),
-                donor_interval,
+        # Scan the complete donor half in consecutive 50-kb bins. The core
+        # contact value is the strongest ALT target-promoter-to-bin contact;
+        # its position-matched REF value remains in the TSV as context only.
+        bin_scores = []
+        for interval in donor_bins(DONOR_SIDE[cid]):
+            values = {}
+            for name in (ref_name, "ALT-junction"):
+                detail = selected.DETAIL[cid]
+                tss_genomic = detail["gene_span"][0] if detail["strand"] == "+" else detail["gene_span"][1] - 1
+                tss = base.project(specs[name], case["chrom"], tss_genomic)
+                matrix, resolution = contacts[name]
+                values[name] = matrix_rect_mean(
+                    matrix, resolution,
+                    (tss - 10_000, tss + 10_001), interval,
+                )
+            bin_scores.append((values["ALT-junction"][0], interval, values))
+        _, best_interval, contact_values = max(bin_scores, key=lambda item: item[0])
+        for alt_score, interval, values in bin_scores:
+            if DONOR_SIDE[cid] == "right":
+                genomic_start = int(case["alt_right_start"]) + interval[0] - JUNCTION
+                genomic_end = int(case["alt_right_start"]) + interval[1] - JUNCTION
+            else:
+                genomic_start = int(case["alt_left_start"]) + interval[0]
+                genomic_end = int(case["alt_left_start"]) + interval[1]
+            bin_output_rows.append({
+                "case_id": cid,
+                "case": case["case_name"],
+                "target": case["target_gene"],
+                "donor_side": DONOR_SIDE[cid],
+                "relative_start_bp": interval[0] - JUNCTION,
+                "relative_end_bp": interval[1] - JUNCTION,
+                "chromosome": case["chrom"],
+                "genomic_start_0based": genomic_start,
+                "genomic_end_0based": genomic_end,
+                "alt_contact_mean": alt_score,
+                "position_matched_ref_mean": values[ref_name][0],
+                "alt_minus_ref": alt_score - values[ref_name][0],
+                "selected_max_alt": interval == best_interval,
+            })
+        relative_lo = best_interval[0] - JUNCTION
+        relative_hi = best_interval[1] - JUNCTION
+        if donor_h3_signal is not None:
+            donor_value, donor_n = vector_mean(donor_h3_signal, donor_h3_resolution, best_interval)
+            add_alt_absolute(
+                output_rows, case, "H3K27ac",
+                f"alt_selected_donor_{DONOR_SIDE[cid]}_50kb_bin_absolute_mean",
+                donor_value, donor_n, h3_selection["metadata"],
+                f"absolute mean selected-track H3K27ac in ALT for the donor bin selected by maximum target-promoter contact; ALT-relative bin {relative_lo/1000:g} to {relative_hi/1000:g} kb",
             )
         add_comparison(
             output_rows, case, "Contact map",
-            f"target_promoter_plusminus10kb_to_donor_{DONOR_SIDE[cid]}_junction_0to50kb_mean",
+            f"strongest_alt_target_promoter_plusminus10kb_to_donor_{DONOR_SIDE[cid]}_50kb_bin_mean",
             ref_name, contact_values[ref_name][0], contact_values["ALT-junction"][0],
             contact_values[ref_name][1], contact_values["ALT-junction"][1],
             contact_selection["metadata"],
-            "mean signed contact score between target TSS +/-10 kb and junction "
-            + ("right side 0 to +50 kb" if DONOR_SIDE[cid] == "right" else "left side -50 to 0 kb")
-            + "; ALT is compared with a position-matched local window in target-containing REF because target and donor are not together in either REF 1-Mb input",
+            f"strongest mean ALT signed contact between target TSS +/-10 kb and consecutive 50-kb bins spanning the complete donor side; selected ALT-relative bin {relative_lo/1000:g} to {relative_hi/1000:g} kb; REF is the position-matched local bin and is supplementary",
         )
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -231,7 +289,12 @@ def main() -> None:
         writer = csv.DictWriter(handle, fieldnames=fields, delimiter="\t", lineterminator="\n")
         writer.writeheader()
         writer.writerows(output_rows)
+    with BIN_OUT.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(bin_output_rows[0]), delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(bin_output_rows)
     print(OUT, flush=True)
+    print(BIN_OUT, flush=True)
 
 
 if __name__ == "__main__":
