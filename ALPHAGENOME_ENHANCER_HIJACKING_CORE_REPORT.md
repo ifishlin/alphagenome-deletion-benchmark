@@ -15,13 +15,14 @@ Enhancer hijacking is best supported when all three agree with the chain
 `structural rewiring -> active enhancer/promoter -> target-gene activation`.
 An unavailable track is recorded as `NA`, not as a negative result.
 
-The quantitative metrics are: mean RNA-seq signal across the target gene body;
-mean H3K27ac signal at the target TSS and on the donor side of the junction; and
-mean contact score between the target TSS and the donor-side junction window.
-RNA-seq and H3K27ac are reported as
-`log2((ALT + 1e-6)/(REF + 1e-6))`. Contact-map scores can be negative, so they
-are reported as `ALT - REF`, not as log2 ratios. The donor-side window is a
-common regulatory proxy and is not assumed to be the exact hijacked enhancer.
+The quantitative metrics are: target gene-body RNA-seq `log2(ALT/REF)`;
+target-promoter H3K27ac `log2(ALT/REF)`; absolute ALT H3K27ac in a candidate
+donor bin relative to the median donor-side bin; and contact between the target
+TSS and that candidate bin. To identify the candidate without assuming its
+location, the complete donor half of ALT is divided into consecutive 50-kb bins
+(plus the terminal remainder), and the bin with the highest ALT target contact
+is selected. This is an exploratory candidate, not proof of the exact hijacked
+enhancer.
 
 In each figure, the left panel shows the full 1-Mb input centered on the
 breakpoint or ALT junction. The right panel is a target-aware zoom centered on
