@@ -48,6 +48,40 @@ The contact map is the same H1-hESC proxy in all five cases. It does not match
 the disease tissue and should be interpreted as structural support rather than
 tissue-specific validation.
 
+## Case sources and coordinate provenance
+
+1. **FGF9 deletion (EH01):** user-provided project case on hg38,
+   `chr13:21,721,999-23,441,846` (1.720 Mb). The breakpoints were supplied with
+   the original project case; no formal publication was recorded, so this case
+   should not be described as independently literature-validated.
+2. **EPHA4-PAX3 boundary deletion (EH02):** Lupiáñez et al., *Cell* (2015),
+   “Disruptions of Topological Chromatin Domains Cause Pathogenic Rewiring of
+   Gene-Enhancer Interactions” ([PMID 25959774](https://pubmed.ncbi.nlm.nih.gov/25959774/);
+   DOI `10.1016/j.cell.2015.04.004`). The published hg19 interval
+   `chr2:221,278,232-223,014,332` was lifted to hg38 as
+   `chr2:220,413,510-222,149,613` (1.736 Mb).
+3. **SK-N-MC-MYC deletion (EH03):** Wang et al., *Nature Methods* (2021),
+   “Genome-wide detection of enhancer-hijacking events from chromatin
+   interaction data in rearranged genomes”
+   ([PMID 34092790](https://pubmed.ncbi.nlm.nih.gov/34092790/); DOI
+   `10.1038/s41592-021-01164-w`). The hg38 interval
+   `chr8:127,880,000-129,375,000` (1.495 Mb) is the official NeoLoopFinder
+   SK-N-MC C16 deletion call and is resolution-limited by the Hi-C SV call.
+4. **MNX1 AML-U4366 deletion (EH04):** Sollier et al., *Blood Cancer Discovery*
+   (2025), “Enhancer Hijacking Discovery in Acute Myeloid Leukemia by Pyjacker
+   Identifies MNX1 Activation via Deletion 7q”
+   ([PMID 40162972](https://pubmed.ncbi.nlm.nih.gov/40162972/); DOI
+   `10.1158/2643-3230.BCD-24-0278`). The reported hg19 interval
+   `chr7:92,428,803-156,763,080` was lifted to hg38 as
+   `chr7:92,799,489-156,970,386` (64.171 Mb).
+5. **RAG2-LMO2 TA01 deletion (EH05):** “Hi-C for genome-wide detection of
+   enhancer-hijacking rearrangements in routine lymphoid cancer biopsies,”
+   *bioRxiv* (2025; DOI
+   [`10.1101/2025.03.15.643352`](https://doi.org/10.1101/2025.03.15.643352)).
+   The hg38 interval `chr11:34,190,000-36,600,000` (2.410 Mb) was inferred from
+   Figure 3G at approximately 10-kb Hi-C resolution and is not
+   nucleotide-resolved.
+
 ## Core comparison
 
 | Case | Expected target effect | RNA-seq gene body, log2 ALT/REF | H3K27ac (promoter log2 ALT/REF; candidate / donor baseline, percentile) | Strongest ALT promoter-donor-bin contact (bin from junction) | Core interpretation |
