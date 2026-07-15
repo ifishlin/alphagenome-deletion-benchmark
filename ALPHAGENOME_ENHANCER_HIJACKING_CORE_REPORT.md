@@ -129,6 +129,12 @@ versus a donor-side median of 73.708 (P81.8), and contact is 0.965.
 
 ![FGF9 contact maps](results/enhancer_hijacking_selected_tracks/EH01_FGF9_deletion/CONTACT_MAPS_left_right_alt.png)
 
+The structural view below shows stitched REF contexts above and the continuous
+ALT allele below. The vertical dashed line is the deletion seam; in ALT, points
+above the purple V represent cross-junction contacts.
+
+![FGF9 structural contact architecture](results/structural_contact_architecture/EH01_FGF9_deletion/REF_stitched_ALT_continuous_contact_architecture.png)
+
 ## 2. EPHA4-PAX3 boundary deletion
 
 The deletion is expected to let EPHA4-domain enhancers contact and activate
@@ -142,6 +148,8 @@ but target activation remains weak.
 ![PAX3 H3K27ac](results/enhancer_hijacking_selected_tracks/EH02_EPHA4_PAX3_boundary_deletion/H3K27ac_left_right_alt.png)
 
 ![PAX3 contact maps](results/enhancer_hijacking_selected_tracks/EH02_EPHA4_PAX3_boundary_deletion/CONTACT_MAPS_left_right_alt.png)
+
+![PAX3 structural contact architecture](results/structural_contact_architecture/EH02_EPHA4_PAX3_boundary_deletion/REF_stitched_ALT_continuous_contact_architecture.png)
 
 ## 3. SK-N-MC-MYC deletion
 
@@ -157,6 +165,8 @@ the left of the junction, so the right RNA-seq panel is expanded to +/-165 kb.
 **H3K27ac: NA -- unavailable for the selected tissue criteria.**
 
 ![MYC contact maps](results/enhancer_hijacking_selected_tracks/EH03_SK_N_MC_MYC_deletion/CONTACT_MAPS_left_right_alt.png)
+
+![MYC structural contact architecture](results/structural_contact_architecture/EH03_SK_N_MC_MYC_deletion/REF_stitched_ALT_continuous_contact_architecture.png)
 
 ## 4. MNX1 AML-U4366 deletion
 
@@ -174,6 +184,8 @@ deletion as a local junction.
 
 ![MNX1 contact maps](results/enhancer_hijacking_selected_tracks/EH04_MNX1_AML_U4366_deletion/CONTACT_MAPS_left_right_alt.png)
 
+![MNX1 structural contact architecture](results/structural_contact_architecture/EH04_MNX1_AML_U4366_deletion/REF_stitched_ALT_continuous_contact_architecture.png)
+
 ## 5. RAG2-LMO2 TA01 deletion
 
 The deletion is expected to hijack RAG-region regulatory activity and activate
@@ -190,6 +202,8 @@ RNA-seq panel is expanded to +/-351 kb.
 ![LMO2 H3K27ac](results/enhancer_hijacking_selected_tracks/EH05_RAG2_LMO2_TA01_deletion/H3K27ac_left_right_alt.png)
 
 ![LMO2 contact maps](results/enhancer_hijacking_selected_tracks/EH05_RAG2_LMO2_TA01_deletion/CONTACT_MAPS_left_right_alt.png)
+
+![LMO2 structural contact architecture](results/structural_contact_architecture/EH05_RAG2_LMO2_TA01_deletion/REF_stitched_ALT_continuous_contact_architecture.png)
 
 ## Conclusion
 
