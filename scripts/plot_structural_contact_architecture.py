@@ -74,14 +74,6 @@ def triangular_contact_box(ax, target_interval, donor_interval, resolution):
     patch = Polygon(vertices, closed=True, facecolor="none", edgecolor="#00e5ff", linewidth=3.0, zorder=20)
     patch.set_path_effects([path_effects.Stroke(linewidth=5.0, foreground="#102a43"), path_effects.Normal()])
     ax.add_patch(patch)
-    center = np.mean(np.asarray(vertices), axis=0)
-    ax.annotate(
-        "TSS +/-10 kb x\ncandidate donor bin (50 kb)",
-        xy=center, xytext=(8, 10), textcoords="offset points",
-        color="#102a43", fontsize=8, fontweight="bold", zorder=21,
-        bbox={"boxstyle": "round,pad=0.25", "facecolor": "white", "edgecolor": "#00e5ff", "alpha": 0.9},
-        arrowprops={"arrowstyle": "->", "color": "#102a43", "lw": 1.5},
-    )
 
 
 def main():
@@ -179,6 +171,13 @@ def main():
     axes[1].text(
         0.5, 0.94, "Above the purple V = cross-junction contacts",
         transform=axes[1].transAxes, ha="center", va="top", color="#6f42c1", fontweight="bold"
+    )
+    axes[1].text(
+        0.99, 0.94, "Cyan outline = quantified TSS-to-candidate-bin region",
+        transform=axes[1].transAxes, ha="right", va="top", color="#102a43",
+        fontsize=8, fontweight="bold",
+        bbox={"boxstyle": "round,pad=0.25", "facecolor": "white", "edgecolor": "#00e5ff", "alpha": 0.95},
+        zorder=21,
     )
     fig.colorbar(im, ax=axes, shrink=0.72, pad=0.015, label="AlphaGenome contact log-fold over distance expectation")
     fig.suptitle(f"{cid} {row['case_name']} structural contact architecture | deletion seam")
