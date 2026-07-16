@@ -251,7 +251,10 @@ Following Diagram 1, the structural view below shows stitched REF-left and
 REF-right contexts above and the continuous ALT-junction allele below. The
 vertical dashed line is the deletion junction; in ALT-junction, points above
 the purple V represent cross-junction contacts. The same convention is used in
-all five structural views below.
+all five structural views below. In each ALT-junction panel, the cyan outline
+marks the exact contact-map pixels used for the reported
+**target-to-candidate-bin contact**: target TSS +/-10 kb on one matrix axis and
+the selected 50-kb contact-guided candidate donor bin on the other.
 
 ![FGF9 structural contact architecture](results/structural_contact_architecture/EH01_FGF9_deletion/REF_stitched_ALT_continuous_contact_architecture.png)
 

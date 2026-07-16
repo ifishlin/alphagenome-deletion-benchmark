@@ -14,6 +14,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import TwoSlopeNorm
+from matplotlib.patches import Polygon
+import matplotlib.patheffects as path_effects
 import numpy as np
 from scipy.ndimage import rotate
 
@@ -25,6 +27,7 @@ from run_alphagenome_benchmark import API_KEY_ENV, build_input, import_alphageno
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / "config/enhancer_hijacking_gt1mb_inputs.tsv"
+BIN_SCAN = ROOT / "results/enhancer_hijacking_selected_tracks/donor_bin_contact_scan.tsv"
 OUTROOT = ROOT / "results/structural_contact_architecture"
 JUNCTION = 524_288
 
@@ -52,6 +55,35 @@ def triangular_mesh(ax, matrix, resolution, norm):
     )
 
 
+def triangular_contact_box(ax, target_interval, donor_interval, resolution):
+    """Outline the matrix pixels used for target-to-candidate-bin contact."""
+    def snap(interval):
+        lo = max(0, interval[0] // resolution) * resolution
+        hi = min(1_048_576, int(np.ceil(interval[1] / resolution)) * resolution)
+        return lo, hi
+
+    target = snap(target_interval)
+    donor = snap(donor_interval)
+    pairs = (
+        (target[0], donor[0]),
+        (target[0], donor[1]),
+        (target[1], donor[1]),
+        (target[1], donor[0]),
+    )
+    vertices = [((a + b) / 2e6, abs(b - a) / 2e6) for a, b in pairs]
+    patch = Polygon(vertices, closed=True, facecolor="none", edgecolor="#00e5ff", linewidth=3.0, zorder=20)
+    patch.set_path_effects([path_effects.Stroke(linewidth=5.0, foreground="#102a43"), path_effects.Normal()])
+    ax.add_patch(patch)
+    center = np.mean(np.asarray(vertices), axis=0)
+    ax.annotate(
+        "TSS +/-10 kb x\ncandidate donor bin (50 kb)",
+        xy=center, xytext=(8, 10), textcoords="offset points",
+        color="#102a43", fontsize=8, fontweight="bold", zorder=21,
+        bbox={"boxstyle": "round,pad=0.25", "facecolor": "white", "edgecolor": "#00e5ff", "alpha": 0.9},
+        arrowprops={"arrowstyle": "->", "color": "#102a43", "lw": 1.5},
+    )
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--case", default="EH01")
@@ -61,6 +93,11 @@ def main():
     rows = list(csv.DictReader(INPUT.open(), delimiter="\t"))
     row = next(r for r in rows if r["case_id"] == args.case)
     cid = row["case_id"]
+    bin_rows = list(csv.DictReader(BIN_SCAN.open(), delimiter="\t"))
+    selected_bin = next(
+        r for r in bin_rows
+        if r["case_id"] == cid and r["selected_max_alt"].lower() == "true"
+    )
     specs = {name: base.spec(row, name) for name in ("REF-left", "REF-right", "ALT-junction")}
     _, dc = import_alphagenome()
     matrices = {}
@@ -125,6 +162,18 @@ def main():
     axes[1].plot(
         x_guide, np.abs(x_guide - seam_mb),
         color="#6f42c1", linestyle="--", linewidth=1.3,
+    )
+    detail = selected.DETAIL[cid]
+    tss_genomic = detail["gene_span"][0] if detail["strand"] == "+" else detail["gene_span"][1] - 1
+    tss = base.project(specs["ALT-junction"], row["chrom"], tss_genomic)
+    if tss is None:
+        raise RuntimeError(f"{cid}: target TSS is absent from ALT-junction")
+    donor_interval = (
+        JUNCTION + int(selected_bin["relative_start_bp"]),
+        JUNCTION + int(selected_bin["relative_end_bp"]),
+    )
+    triangular_contact_box(
+        axes[1], (tss - 10_000, tss + 10_001), donor_interval, resolution
     )
     axes[1].set_xlabel("Compressed allelic coordinate (Mb; junction at 0.524 Mb)")
     axes[1].text(
